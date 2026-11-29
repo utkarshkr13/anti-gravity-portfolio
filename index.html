@@ -95,24 +95,32 @@
   <!-- ===== Hero Section ===== -->
   <main id="mainContent" tabindex="-1" class="portfolio-journey">
 
-  <section class="hero" id="hero">
-    <div class="hero-layout">
-      <div class="hero-content">
-        <p class="hero-greeting">Business Analyst &amp; Product Analyst</p>
-        <h1 class="hero-name">Utkarsh Rajput<span class="accent-text">.</span></h1>
-        <p class="hero-subtitle">
-          I turn client requirements into workflows, UAT checks, and releases. My work spans FMCG software delivery in India, Saudi Arabia, and Nepal, including tools for integration testing and escalation tracking.
-        </p>
+  <section class="hero editorial-hero" id="hero" aria-labelledby="hero-title">
+    <div class="hero-layout editorial-hero-layout">
+      <div class="hero-content editorial-hero-copy">
+        <p class="hero-greeting">Product delivery · business analysis</p>
+        <h1 class="hero-name" id="hero-title">I turn complex delivery into <span class="hero-emphasis">clear, shipped outcomes.</span></h1>
+        <p class="hero-subtitle">I turn requirements into workflows, UAT checks, and releases that teams can use with confidence.</p>
         <div class="hero-cta-group">
-          <a href="#sap-chapter" class="btn btn-primary" id="ctaWork">Try the SAP sign-off <span aria-hidden="true">↘</span></a>
-          <a href="#experience" class="btn btn-secondary" id="ctaResume">View experience</a>
+          <a href="#sap-chapter" class="btn btn-primary" id="ctaWork">View selected work <span aria-hidden="true">↘</span></a>
+          <a href="#experience" class="btn btn-secondary" id="ctaResume">View experience <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero-availability">Open to Business Analyst and Product Analyst roles · Mumbai, India</p>
+        <p class="hero-availability"><span aria-hidden="true"></span> Open to Business Analyst and Product Analyst roles · Mumbai, India</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="hero-art-fallback">UR</span>
-        <canvas id="heroParticles"></canvas>
-      </div>
+
+      <aside class="editorial-hero-proof" aria-label="Featured work: SAP Integration Testing Tracker">
+        <div class="proof-frame proof-frame--back" aria-hidden="true"></div>
+        <article class="proof-card">
+          <p class="proof-eyebrow">01 / Featured work</p>
+          <h2>SAP Integration<br>Testing Tracker</h2>
+          <p class="proof-summary">A shared UAT signal across three workstreams—so delivery teams could see what passed, what was blocked, and what moved next.</p>
+          <dl class="proof-metrics">
+            <div><dt>Focus</dt><dd>Release sign-off</dd></div>
+            <div><dt>Scale</dt><dd>40+ daily users</dd></div>
+          </dl>
+          <a href="#sap-chapter" class="proof-link">Explore case study <span aria-hidden="true">↘</span></a>
+        </article>
+      </aside>
     </div>
   </section>
 
@@ -610,7 +618,7 @@
   <!-- ===== App Scripts (deferred) ===== -->
   <script defer src="js/animations.js?v=polish-1"></script>
   <script defer src="js/main.js?v=polish-1"></script>
-  <script defer src="js/hero-particles.js"></script>
+  <script defer src="js/editorial-hero.js"></script>
   <script defer src="js/signoff.js?v=1"></script>
 
   <!-- ===== YouTube Background Video ===== -->
