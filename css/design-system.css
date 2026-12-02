@@ -45,6 +45,20 @@
 
 .portfolio-journey .section { border-top: 1px solid var(--border-color-hover); }
 .portfolio-journey :is(.project-card, .bento-card, .contact-link, .contact-form) { border-radius: 0.35rem; }
+.portfolio-journey .signoff h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.scroll-top-btn {
+  background: #f36458;
+  color: #171717;
+}
+.scroll-top-btn:hover { background: #ff8b81; }
+.scroll-top-btn:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 4px; }
+.portfolio-journey .editorial-hero .hero-greeting { font-size: 0.75rem; }
+.proof-metrics dd { overflow-wrap: normal; }
 .portfolio-journey :is(a, button, input, textarea, summary):focus-visible {
   outline: 3px solid var(--editorial-accent);
   outline-offset: 4px;
