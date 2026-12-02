@@ -1,0 +1,60 @@
+/* Portfolio-wide design language; product-demo status colours remain semantic. */
+[data-theme="dark"] {
+  --bg-primary: #111111;
+  --bg-secondary: #191919;
+  --bg-card: #202020;
+  --bg-card-hover: #292929;
+  --bg-nav: rgba(17, 17, 17, 0.94);
+  --text-primary: #f4f4f2;
+  --text-secondary: #c4c4c1;
+  --editorial-accent: #f8887f;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f4f4f2;
+  --bg-secondary: #e9e9e7;
+  --bg-card: #ffffff;
+  --bg-card-hover: #ededeb;
+  --bg-nav: rgba(244, 244, 242, 0.94);
+  --text-primary: #171717;
+  --text-secondary: #4c4c4c;
+  --editorial-accent: #a52b25;
+}
+
+.portfolio-journey :is(.section-title, .work-chapter__intro h2) {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.work-chapter,
+.work-chapter--l2 {
+  --chapter-ink: #f4f4f2;
+  --chapter-muted: #c4c4c1;
+  --chapter-accent: #f8887f;
+  --chapter-line: #505050;
+  --chapter-panel: #202020;
+  color: var(--chapter-ink);
+  background: #171717;
+  border-top: 1px solid #383838;
+}
+
+.work-chapter--l2 { background: #202020; }
+
+.portfolio-journey .section { border-top: 1px solid var(--border-color-hover); }
+.portfolio-journey :is(.project-card, .bento-card, .contact-link, .contact-form) { border-radius: 0.35rem; }
+.portfolio-journey :is(a, button, input, textarea, summary):focus-visible {
+  outline: 3px solid var(--editorial-accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-journey *, .portfolio-journey *::before, .portfolio-journey *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
