@@ -582,10 +582,11 @@
     // The YouTube background replaces particles.
     // If YouTube fails, showParticleFallback() in index.html calls window._startParticlesFallback().
     initAboutSlider();
-    initScrollReveals();
+    // Portfolio content stays visible even on fast scrolls or delayed scripts.
+    if (!document.querySelector('.portfolio-journey')) initScrollReveals();
     initNavBarScroll();
     initSkillTagFloat();
-    initTimelineStagger();
+    if (!document.querySelector('.portfolio-journey')) initTimelineStagger();
     // Body copy keeps normal word wrapping; whole-element reveals handle entry.
   };
 

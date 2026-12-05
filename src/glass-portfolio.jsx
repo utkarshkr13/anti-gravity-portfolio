@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { GlassSlideToConfirm } from '../components/liquid-glass/glass-slide-to-confirm';
 import { GlassActionButton } from '../components/liquid-glass/glass-action-button';
@@ -34,8 +34,16 @@ if (actions) {
 }
 
 const topic = document.getElementById('glass-contact-topic');
+function ContactTopic() {
+  const [checked, setChecked] = useState(false);
+  useEffect(() => {
+    const form = topic?.closest('form');
+    const reset = () => setChecked(false);
+    form?.addEventListener('reset', reset);
+    return () => form?.removeEventListener('reset', reset);
+  }, []);
+  return <Checkbox checked={checked} onChange={setChecked} name="hiring_opportunity" label="This is about a hiring opportunity" />;
+}
 if (topic) {
-  createRoot(topic).render(
-    <Checkbox checked={false} name="hiring_opportunity" label="This is about a hiring opportunity" />,
-  );
+  createRoot(topic).render(<ContactTopic />);
 }

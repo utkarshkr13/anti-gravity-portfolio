@@ -58,6 +58,15 @@
 .scroll-top-btn:hover { background: #ff8b81; }
 .scroll-top-btn:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 4px; }
 .portfolio-journey .editorial-hero .hero-greeting { font-size: 0.75rem; }
+.portfolio-journey :is(#about, #experience, #contact) { scroll-margin-top: 100px; }
+#contact.contact-section { padding-top: clamp(5rem, 8vw, 7rem); }
+#contact .contact-layout { align-items: start; }
+#contact .contact-links { align-content: start; }
+#contact .contact-form .btn-primary { background: #f36458 !important; border-color: #f36458 !important; color: #171717 !important; box-shadow: none !important; }
+#contact .contact-form .btn-primary:hover { background: #ff8b81 !important; }
+.timeline-meta { color: var(--text-secondary); }
+.contact-feedback { color: var(--text-primary); font-size: 0.9rem; line-height: 1.5; }
+.contact-feedback:empty { display: none; }
 .proof-metrics dd { overflow-wrap: normal; }
 .portfolio-journey :is(a, button, input, textarea, summary):focus-visible {
   outline: 3px solid var(--editorial-accent);

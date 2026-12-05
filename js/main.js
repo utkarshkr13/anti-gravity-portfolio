@@ -52,50 +52,37 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (toggle && sweepCircle && !reducedMotion.matches) {
-    toggle.addEventListener('click', (e) => {
-      e.preventDefault();
-      const current = html.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      
-
-      // Position sweep circle
-      const rect = toggle.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      
-      sweepCircle.style.left = x + 'px';
-      sweepCircle.style.top = y + 'px';
-      sweepCircle.style.background = next === 'light' ? '#f8f9fa' : '#08090c';
-      
-      // Sweep sweep!
-      sweepCircle.style.transition = 'none';
-      sweepCircle.style.transform = 'translate(-50%, -50%) scale(0)';
-      sweepCircle.style.opacity = '1';
-      void sweepCircle.offsetWidth; // force reflow
-      
-      sweepCircle.style.transition = 'transform 0.8s cubic-bezier(0.76, 0, 0.24, 1)';
-      sweepCircle.style.transform = 'translate(-50%, -50%) scale(3000)';
-      
-      setTimeout(() => {
-        html.setAttribute('data-theme', next);
-        themeStorage.set(next);
-        window.dispatchEvent(new Event('theme-change'));
-      }, 400);
-      
-      setTimeout(() => {
-        sweepCircle.style.transition = 'opacity 0.4s ease';
-        sweepCircle.style.opacity = '0';
-      }, 800);
-    });
-  } else if (toggle) {
-    toggle.addEventListener('click', (e) => {
-      e.preventDefault();
-      const current = html.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-theme', next);
       themeStorage.set(next);
       window.dispatchEvent(new Event('theme-change'));
+    });
+  }
+
+  const contactForm = document.querySelector('.contact-form');
+  const contactFeedback = contactForm?.querySelector('.contact-feedback');
+  if (contactForm && contactFeedback) {
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submit = contactForm.querySelector('[type="submit"]');
+      submit.disabled = true;
+      contactFeedback.textContent = 'Sending your message…';
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error('Message not accepted');
+        contactForm.reset();
+        contactFeedback.textContent = 'Thanks! Your message has been sent.';
+      } catch (_) {
+        contactFeedback.textContent = 'Your message could not be sent. Please try again or email hello@utkarsh.ind.in.';
+      } finally {
+        submit.disabled = false;
+      }
     });
   }
 
