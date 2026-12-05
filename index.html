@@ -54,7 +54,7 @@
   <link rel="stylesheet" href="css/signoff.css?v=1">
   <link rel="stylesheet" href="css/chapters.css?v=contact-card-1">
   <link rel="stylesheet" href="css/design-system.css?v=2">
-  <link rel="stylesheet" href="css/liquid-glass.css?v=1">
+  <link rel="stylesheet" href="css/liquid-glass.css?v=2">
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,10 +76,8 @@
   <div class="nav-wrapper">
     <nav class="navbar" id="navbar">
       <div class="nav-links" id="primaryNav">
-        <a href="#hero" class="nav-link active">Home</a>
-        <a href="#sap-chapter" class="nav-link">Work</a>
         <a href="#about" class="nav-link">About</a>
-        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#experience" class="nav-link">Work history</a>
         <a href="#contact" class="nav-link">Contact</a>
       </div>
       <div class="nav-divider"></div>
@@ -97,182 +95,22 @@
   <!-- ===== Hero Section ===== -->
   <main id="mainContent" tabindex="-1" class="portfolio-journey">
 
-  <section class="hero editorial-hero" id="hero" aria-labelledby="hero-title">
-    <div class="hero-layout editorial-hero-layout">
-      <div class="hero-content editorial-hero-copy">
-        <p class="hero-greeting">Utkarsh Rajput · Product delivery &amp; business analysis</p>
-        <h1 class="hero-name" id="hero-title">I turn complex delivery into <span class="hero-emphasis">clear, shipped outcomes.</span></h1>
-        <p class="hero-subtitle">I turn requirements into workflows, UAT checks, and releases that teams can use with confidence.</p>
-        <div class="hero-cta-group">
-          <a href="#sap-chapter" class="btn btn-primary" id="ctaWork">View selected work <span aria-hidden="true">↘</span></a>
-          <a href="#experience" class="btn btn-secondary" id="ctaResume">View experience <span aria-hidden="true">↓</span></a>
+  <section class="hero editorial-hero landing-hero" id="hero" aria-labelledby="hero-title">
+    <div class="landing-inner">
+      <div class="landing-copy">
+        <p class="landing-eyebrow">UTKARSH RAJPUT <span aria-hidden="true">/</span> BUSINESS ANALYST</p>
+        <h1 id="hero-title">Making complex<br><span>feel simple.</span></h1>
+        <p class="landing-intro">I turn ideas, requirements and real-world problems into products that work for people.</p>
+        <div class="landing-actions">
+          <a href="#about" class="landing-button landing-button--primary">Get to know me <span aria-hidden="true">↗</span></a>
+          <a href="#contact" class="landing-button landing-button--secondary">Let's talk <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="hero-availability"><span aria-hidden="true"></span> Open to Business Analyst and Product Analyst roles · Mumbai, India</p>
       </div>
-
-      <aside class="editorial-hero-proof" aria-label="Featured work: SAP Integration Testing Tracker">
-        <div class="proof-frame proof-frame--back" aria-hidden="true"></div>
-        <article class="proof-card">
-          <p class="proof-eyebrow">01 / Featured work</p>
-          <h2>SAP Integration<br>Testing Tracker</h2>
-          <p class="proof-summary">A shared UAT signal across three workstreams—so delivery teams could see what passed, what was blocked, and what moved next.</p>
-          <dl class="proof-metrics">
-            <div><dt>Focus</dt><dd>Release sign-off</dd></div>
-            <div><dt>Scale</dt><dd>40+ daily users</dd></div>
-          </dl>
-          <a href="#sap-chapter" class="proof-link">Explore case study <span aria-hidden="true">↘</span></a>
-        </article>
-      </aside>
-    </div>
-  </section>
-
-  <section class="work-chapter work-chapter--sap" id="sap-chapter" aria-labelledby="sap-chapter-title">
-    <div class="work-chapter__inner">
-      <div class="work-chapter__spread">
-        <header class="work-chapter__intro">
-          <p class="work-chapter__project">SAP Integration Testing Tracker</p>
-          <h2 id="sap-chapter-title">What’s blocking this release?</h2>
-          <p>I built a shared tracker so QA and delivery could see what passed, what was blocked, and who owned the next action.</p>
-          <a class="work-chapter__link" href="/work/sap-tracker/">Explore the SAP case study <span aria-hidden="true">↗</span></a>
-        </header>
-        <section class="signoff" id="signoff-demo" aria-labelledby="signoff-title">
-          <div class="signoff-brief">
-            <p class="signoff-label">Synthetic UAT exercise</p>
-            <h3 id="signoff-title">Would you sign off?</h3>
-            <p>The request has finished. What would you record?</p>
-            <dl class="signoff-comparison">
-              <div><dt>Expected status</dt><dd>Confirmed</dd></div>
-              <div><dt>Actual status</dt><dd>Pending</dd></div>
-            </dl>
-          </div>
-
-          <details class="signoff-fallback">
-            <summary>See the analyst’s decision</summary>
-            <p><strong>Block sign-off.</strong> Pending doesn’t meet the acceptance criterion. Assign the discrepancy to the integration owner and ask QA to rerun the scenario once it’s resolved. A captured <strong>Confirmed</strong> result for the same scenario supports sign-off.</p>
-          </details>
-
-          <div class="signoff-interactive" hidden>
-            <div class="signoff-choices" role="group" aria-label="Choose a UAT decision">
-              <button type="button" data-signoff-choice="pass" aria-pressed="false" aria-controls="signoff-result">Pass</button>
-              <button type="button" data-signoff-choice="block" aria-pressed="false" aria-controls="signoff-result">Block</button>
-              <button type="button" data-signoff-choice="retest" aria-pressed="false" aria-controls="signoff-result">Retest</button>
-            </div>
-            <div class="signoff-result" id="signoff-result" role="status" aria-atomic="true">
-              <p class="signoff-verdict"></p>
-              <p class="signoff-reason"></p>
-              <dl class="signoff-next" hidden>
-                <div><dt>Next owner</dt><dd class="signoff-owner"></dd></div>
-                <div><dt>Evidence needed</dt><dd class="signoff-evidence"></dd></div>
-              </dl>
-            </div>
-          </div>
-        </section>
+      <div class="landing-art" aria-hidden="true">
+        <div class="glass-orbit orbit-one"></div><div class="glass-orbit orbit-two"></div>
+        <div class="glass-sphere"><div class="glass-sphere-shine"></div></div>
+        <div class="glass-satellite"></div>
       </div>
-      <details class="release-ledger">
-        <summary>See the full release ledger</summary>
-        <figure class="work-chapter__visual">
-          <div class="chapter-console">
-            <div class="chapter-console__header">
-              <div>
-                <p class="chapter-console__label">Integration testing</p>
-                <p class="chapter-console__title">Release readiness</p>
-              </div>
-              <span class="chapter-status chapter-status--blocked">On hold</span>
-            </div>
-            <ul class="chapter-console__rows">
-              <li class="chapter-console__row">
-                <div><span class="chapter-console__label">INT-012</span><strong>Order sync</strong><span class="chapter-console__detail">Confirmation received</span></div>
-                <span class="chapter-status chapter-status--done">Passed</span>
-              </li>
-              <li class="chapter-console__row">
-                <div><span class="chapter-console__label">INT-014</span><strong>Order status mapping</strong><span class="chapter-console__detail">Expected Confirmed, received Pending</span></div>
-                <span class="chapter-status chapter-status--blocked">Blocked</span>
-              </li>
-              <li class="chapter-console__row">
-                <div><span class="chapter-console__label">INT-016</span><strong>Duplicate order handling</strong><span class="chapter-console__detail">Retest complete</span></div>
-                <span class="chapter-status chapter-status--waiting">Sign-off due</span>
-              </li>
-            </ul>
-            <p class="chapter-console__foot"><strong>Next action</strong> Integration team checks the status mapping. QA repeats the test with the same input.</p>
-          </div>
-          <figcaption>Sample release tracker with synthetic test records.</figcaption>
-        </figure>
-      </details>
-    </div>
-  </section>
-
-  <section class="work-chapter work-chapter--l2" id="l2-chapter" aria-labelledby="l2-chapter-title">
-    <div class="work-chapter__inner work-chapter__spread">
-      <header class="work-chapter__intro">
-        <p class="work-chapter__project">L2 Client Escalation Portal</p>
-        <h2 id="l2-chapter-title">Who owns the next reply?</h2>
-        <p>A shared inbox held the conversation, but ownership and deadlines were hard to find. I built an internal tool that assigns escalations, shows when a reply is due, and keeps internal notes separate from customer updates.</p>
-        <a class="work-chapter__link" href="/work/client-inbox-tracker/">Explore the escalation case study <span aria-hidden="true">↗</span></a>
-      </header>
-
-      <figure class="work-chapter__visual routing-exercise" id="routing-exercise">
-        <div class="routing-thread">
-          <header>
-            <p class="chapter-console__label">10:00 · Incoming message</p>
-            <p class="chapter-console__title">A distributor is waiting for an update.</p>
-          </header>
-          <fieldset class="routing-paths">
-            <legend>Choose an incoming message</legend>
-            <div class="routing-options">
-              <label><input type="radio" name="routing-path" id="routing-present" checked> Order reference present</label>
-              <label><input type="radio" name="routing-path" id="routing-missing"> Order reference missing</label>
-            </div>
-            <div class="routing-path routing-path--present">
-  <dl>
-              <div><dt>Customer message</dt><dd>“Order A-104 was submitted. Can you confirm its status?”</dd></div>
-              <div><dt>Assignment</dt><dd>Order Support owns the next reply. The response is due at 14:00.</dd></div>
-              <div><dt>Internal note</dt><dd>Check the order status with integration support.</dd></div>
-              <div><dt>Customer reply</dt><dd>“We’re checking the order status and will update you by 14:00.”</dd></div>
-            </dl>
-            </div>
-            <div class="routing-path routing-path--missing">
-  <dl>
-              <div><dt>Customer message</dt><dd>“Our order still hasn’t come through.”</dd></div>
-              <div><dt>Assignment</dt><dd>The triage team keeps the ticket until it can identify the order. The response is still due at 14:00.</dd></div>
-              <div><dt>Internal note</dt><dd>Request the order reference before assigning the investigation.</dd></div>
-              <div><dt>Customer reply</dt><dd>“Could you share your order reference so we can check the status?”</dd></div>
-            </dl>
-            </div>
-          </fieldset>
-        </div>
-        <figcaption>Try either routing path. The messages, order reference, and times are synthetic.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ===== Projects Section ===== -->
-  <section class="section" id="projects">
-    <h2 class="section-title">Selected work</h2>
-    <div class="work-index">
-      <article class="work-index__row">
-        <div><p>Business Analyst / Builder</p><h3>SAP Integration Testing Tracker</h3></div>
-        <p>Made test results, blockers, and sign-off visible across three workstreams.</p>
-        <div class="work-index__actions">
-          <a href="/work/sap-tracker/" class="case-page-link">Read SAP case study</a>
-        </div>
-      </article>
-      <article class="work-index__row">
-        <div><p>Business Analyst / Builder</p><h3>L2 Client Escalation Portal</h3></div>
-        <p>Gave support teams a shared view of ownership, notes, and reply deadlines.</p>
-        <div class="work-index__actions">
-          <a href="/work/client-inbox-tracker/" class="case-page-link">Read L2 case study</a>
-        </div>
-      </article>
-      <article class="work-index__row">
-        <div><p>Business Intelligence &amp; Marketing Intern</p><h3>CityFlo BI Dashboards</h3></div>
-        <p>Mapped location data to support route and pricing decisions.</p>
-        <div class="work-index__actions"><button type="button" class="btn-case-study" data-project="cityflo-bi" aria-label="View CityFlo BI Dashboards case study">View case study</button></div>
-      </article>
-      <article class="work-index__row">
-        <div><p>VIT Capstone Project Contributor</p><h3>Satellite Crop Classification</h3></div>
-        <p>Combined radar and optical imagery to classify crop types.</p>
-        <div class="work-index__actions"><button type="button" class="btn-case-study" data-project="satellite-crop" aria-label="View Satellite Crop Classification case study">View case study</button></div>
-      </article>
     </div>
   </section>
 
@@ -520,13 +358,6 @@
           </div>
           <span class="cmd-palette-item-shortcut">⌥3</span>
         </div>
-        <div class="cmd-palette-item" data-action="nav" data-target="#sap-chapter">
-          <div class="cmd-palette-item-left">
-            <div class="cmd-palette-item-icon"><i data-lucide="folder-git-2" style="width:16px;height:16px"></i></div>
-            <div class="cmd-palette-item-title">Go to Projects</div>
-          </div>
-          <span class="cmd-palette-item-shortcut">⌥4</span>
-        </div>
         <div class="cmd-palette-item" data-action="nav" data-target="#contact">
           <div class="cmd-palette-item-left">
             <div class="cmd-palette-item-icon"><i data-lucide="mail" style="width:16px;height:16px"></i></div>
@@ -620,8 +451,6 @@
   <!-- ===== App Scripts (deferred) ===== -->
   <script defer src="js/animations.js?v=polish-1"></script>
   <script defer src="js/main.js?v=polish-1"></script>
-  <script defer src="js/editorial-hero.js"></script>
-  <script defer src="js/signoff.js?v=1"></script>
 
   <!-- ===== YouTube Background Video ===== -->
   <script>

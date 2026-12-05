@@ -486,14 +486,15 @@
 
         if (action === 'nav' && target) {
           const link = document.querySelector(`.nav-link[href="${target}"]`);
-          link?.click();
+          if (link) link.click();
+          else document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
         } else if (action === 'theme') {
           const themeToggle = document.getElementById('themeToggle');
           if (themeToggle) {
             setTimeout(() => themeToggle.click(), 350);
           }
         } else if (action === 'experience') {
-          document.getElementById('ctaResume')?.click();
+          document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
         }
       });
     });
@@ -512,7 +513,7 @@
           if (themeItem) themeItem.click();
         } else if (e.key.toLowerCase() === 'r') {
           e.preventDefault();
-          document.getElementById('ctaResume')?.click();
+          document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
         }
       }
     });

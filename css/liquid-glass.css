@@ -102,3 +102,45 @@
     backdrop-filter: none;
   }
 }
+
+/* The landing uses lightweight glass layers and CSS-only ambient motion. */
+.portfolio-journey .landing-hero {
+  padding: 8rem clamp(1.5rem, 7vw, 7rem) 5rem;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 72% 45%, #244c65 0%, transparent 40%), linear-gradient(130deg, #0a111e 0%, #111d2b 65%, #1d2e3b 100%);
+  color: #f8fbff;
+}
+.portfolio-journey .landing-hero::before { display: none; }
+.landing-inner { width: min(100%, 1280px); margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+.landing-copy { position: relative; z-index: 2; }
+.landing-eyebrow { color: #b9d8e4; font-size: 0.72rem; letter-spacing: 0.16em; font-weight: 600; }
+.landing-eyebrow span { margin-inline: 0.4rem; color: #7da7b7; }
+.landing-copy h1 { margin: 1.8rem 0; color: #f8fbff; font-family: var(--font-heading); font-size: clamp(4.3rem, 7.5vw, 8.3rem); font-weight: 600; letter-spacing: -0.075em; line-height: 0.97; }
+.landing-copy h1 span { color: #b8d8e7; }
+.landing-intro { max-width: 32rem; color: #c2d1dc; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.65; }
+.landing-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.2rem; }
+.landing-button { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 1.4rem; padding: 0.8rem 1.4rem; border: 1px solid rgba(255,255,255,0.34); border-radius: 999px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: transform 180ms ease, background-color 180ms ease; }
+.landing-button--primary { background: #f7fbff; color: #111c29; }
+.landing-button--secondary { background: rgba(255,255,255,0.09); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.28); backdrop-filter: blur(16px); }
+.landing-button:hover { transform: translateY(-3px); }
+.landing-button:focus-visible { outline: 3px solid #d7f2ff; outline-offset: 4px; }
+.landing-art { position: relative; width: min(100%, 32rem); aspect-ratio: 1; justify-self: center; display: grid; place-items: center; }
+.glass-sphere { width: 76%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(230,250,255,0.52); background: radial-gradient(ellipse at 28% 20%, rgba(240,255,255,0.72), rgba(155,216,239,0.20) 23%, rgba(73,128,157,0.12) 45%, rgba(190,231,249,0.32) 70%, rgba(8,30,51,0.38) 100%); box-shadow: inset 18px 15px 34px rgba(229,250,255,0.25), inset -18px -22px 40px rgba(2,14,31,0.38), 0 30px 90px rgba(0,0,0,0.23); backdrop-filter: blur(12px); animation: glass-float 9s ease-in-out infinite; }
+.glass-sphere-shine { width: 50%; height: 24%; margin: 12% 0 0 12%; border-radius: 50%; background: linear-gradient(160deg, rgba(255,255,255,0.52), transparent 65%); transform: rotate(-30deg); filter: blur(8px); }
+.glass-orbit { position: absolute; inset: 9%; border: 1px solid rgba(200,238,255,0.24); border-radius: 50%; transform: rotate(-30deg) scaleY(0.5); }
+.orbit-two { transform: rotate(48deg) scaleY(0.7); opacity: 0.55; }
+.glass-satellite { position: absolute; width: 14%; aspect-ratio: 1; right: 7%; top: 22%; border-radius: 50%; border: 1px solid rgba(240,255,255,0.6); background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.72), rgba(125,198,225,0.18) 45%, rgba(16,46,68,0.6)); box-shadow: inset 0 1px 8px rgba(255,255,255,0.4), 0 14px 35px rgba(0,0,0,0.25); }
+@keyframes glass-float { 50% { transform: translateY(-10px); } }
+[data-theme="light"] .portfolio-journey .landing-hero { background: radial-gradient(ellipse at 72% 45%, #c6e3eb 0%, transparent 40%), linear-gradient(130deg, #edf5f8, #dbe9ef); }
+[data-theme="light"] .landing-copy h1 { color: #102433; }
+[data-theme="light"] .landing-copy h1 span { color: #3b7189; }
+[data-theme="light"] .landing-eyebrow, [data-theme="light"] .landing-intro { color: #415e6c; }
+[data-theme="light"] .landing-button--primary { background: #142c3a; color: #fff; }
+[data-theme="light"] .landing-button--secondary { color: #142c3a; background: rgba(255,255,255,0.5); border-color: rgba(49,88,105,0.3); }
+@media (max-width: 760px) {
+  .portfolio-journey .landing-hero { padding: 7.5rem 1.5rem 4rem; min-height: auto; }
+  .landing-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .landing-copy h1 { font-size: clamp(3.6rem, 14vw, 5.7rem); margin: 1.4rem 0; }
+  .landing-art { width: min(75%, 22rem); }
+}
+@media (prefers-reduced-motion: reduce) { .glass-sphere { animation: none; } .landing-button { transition: none; } }
