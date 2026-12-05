@@ -1,17 +1,30 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { GlassButton } from '../components/liquid-glass/glass-button';
+import { GlassSlideToConfirm } from '../components/liquid-glass/glass-slide-to-confirm';
+import { GlassActionButton } from '../components/liquid-glass/glass-action-button';
 import { Checkbox } from '../components/liquid-glass/controls/Checkbox';
 import './glass-portfolio.css';
 
 const actions = document.getElementById('glass-hero-actions');
-if (actions) {
-  createRoot(actions).render(
-    <div className="glass-actions">
-      <GlassButton asChild size="xl"><a href="#about">Get to know me</a></GlassButton>
-      <GlassButton asChild size="xl"><a href="#contact">Let's talk</a></GlassButton>
-    </div>,
+function PortalEntry() {
+  const [unlocked, setUnlocked] = useState(false);
+  return (
+    <div className="portal-entry">
+      {!unlocked ? (
+        <GlassSlideToConfirm size="lg" hint={false} shimmer={false} onConfirm={() => setUnlocked(true)}>
+          Slide to unlock
+        </GlassSlideToConfirm>
+      ) : (
+        <GlassActionButton size="lg" onAction={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}>
+          Enter the portfolio
+        </GlassActionButton>
+      )}
+      <a className="portal-skip" href="#about">Skip intro</a>
+    </div>
   );
+}
+if (actions) {
+  createRoot(actions).render(<PortalEntry />);
 }
 
 const topic = document.getElementById('glass-contact-topic');

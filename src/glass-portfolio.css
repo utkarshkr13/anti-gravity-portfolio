@@ -11,3 +11,24 @@
 }
 .glass-contact-topic { margin: 1rem 0; }
 .glass-contact-topic label { color: var(--text-primary); }
+
+.portfolio-journey .portal-hero { min-height: 100dvh; padding: 8rem 1.5rem 4rem; text-align: center; background: radial-gradient(ellipse at 50% 45%, #26394b, #0d121b 68%); }
+.portal-intro { width: min(100%, 64rem); margin: auto; display: grid; justify-items: center; }
+.portal-kicker { color: #c1d2dd; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; }
+.portal-intro h1 { color: #f7fbff; font-size: clamp(3.8rem, 9vw, 9rem); line-height: 1; letter-spacing: -0.07em; font-weight: 600; margin: 1.5rem 0 1rem; }
+.portal-intro h1 span { color: #b6d2df; }
+.portal-description { color: #cad8e0; font-size: clamp(1rem, 1.5vw, 1.2rem); }
+.portal-controls { width: min(100%, 21rem); margin-top: 3rem; }
+.portal-entry { display: grid; justify-items: center; gap: 1.1rem; width: 100%; }
+.portal-entry [role="slider"] { min-height: 56px; color: #e9f5fc; background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.32); border-radius: 999px; }
+.portal-entry > button { min-height: 56px; padding-left: 1.5rem; color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32); border-radius: 999px; }
+.portal-entry > button > span.overflow-hidden { padding: 1rem; margin: -1rem; }
+.portal-skip { display: inline-block; padding: 0.6rem; color: #d5e4ed; text-decoration: underline; text-underline-offset: 0.25rem; font-size: 0.85rem; }
+.portal-entry :is(button, [role="slider"], a):focus-visible { outline: 3px solid #bfe9ff; outline-offset: 4px; }
+[data-theme="light"] .portfolio-journey .portal-hero { background: radial-gradient(ellipse at 50% 45%, #d2e5ed, #f5f8fa 70%); }
+[data-theme="light"] .portal-kicker, [data-theme="light"] .portal-description { color: #3d5968; }
+[data-theme="light"] .portal-intro h1 { color: #152c3a; }
+[data-theme="light"] .portal-intro h1 span { color: #48788c; }
+[data-theme="light"] .portal-entry [role="slider"], [data-theme="light"] .portal-entry > button { color: #152c3a; background: rgba(255,255,255,0.55); border-color: rgba(34,64,78,0.3); }
+[data-theme="light"] .portal-skip { color: #264e60; }
+@media (prefers-reduced-motion: reduce) { .portal-entry * { transition-duration: 0.01ms !important; } }
