@@ -22,7 +22,7 @@
 .portal-entry { display: grid; justify-items: center; gap: 1.1rem; width: 100%; }
 .portal-entry [role="slider"] { min-height: 56px; color: #e9f5fc; background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.32); border-radius: 999px; }
 .portal-entry > button { min-height: 56px; padding-left: 1.5rem; color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32); border-radius: 999px; }
-.portal-entry > button > span.overflow-hidden { padding: 1rem; margin: -1rem; }
+.portal-entry > button > span.overflow-hidden { box-sizing: content-box; padding: 1rem; margin: -1rem; }
 .portal-skip { display: inline-block; padding: 0.6rem; color: #d5e4ed; text-decoration: underline; text-underline-offset: 0.25rem; font-size: 0.85rem; }
 .portal-entry :is(button, [role="slider"], a):focus-visible { outline: 3px solid #bfe9ff; outline-offset: 4px; }
 [data-theme="light"] .portfolio-journey .portal-hero { background: radial-gradient(ellipse at 50% 45%, #d2e5ed, #f5f8fa 70%); }
