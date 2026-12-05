@@ -9,22 +9,8 @@ const actions = document.getElementById('glass-hero-actions');
 function enterPortfolio() {
   const about = document.getElementById('about');
   const heading = about?.querySelector('h2');
-  const reveal = () => {
-    about?.scrollIntoView({ behavior: 'instant', block: 'start' });
-    heading?.focus({ preventScroll: true });
-  };
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    reveal();
-    return;
-  }
-  document.body.classList.add('portal-transition-active');
-  return new Promise((resolve) => {
-    window.setTimeout(reveal, 700);
-    window.setTimeout(() => {
-      document.body.classList.remove('portal-transition-active');
-      resolve();
-    }, 1600);
-  });
+  about?.scrollIntoView({ behavior: 'instant', block: 'start' });
+  heading?.focus({ preventScroll: true });
 }
 function PortalEntry() {
   const [unlocked, setUnlocked] = useState(false);
@@ -35,7 +21,7 @@ function PortalEntry() {
           Slide to unlock
         </GlassSlideToConfirm>
       ) : (
-        <GlassActionButton size="lg" pendingLabel="Opening" successLabel="Welcome" onAction={enterPortfolio}>
+        <GlassActionButton size="lg" pendingLabel="Opening" successLabel="Welcome" onAction={() => {}} sweep={{ from: 'center', colors: ['#102536', '#28566f', '#8ac9e1', '#e8f8ff'], change: enterPortfolio }}>
           Enter the portfolio
         </GlassActionButton>
       )}
