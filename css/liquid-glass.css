@@ -1,0 +1,104 @@
+/* CSS interpretation of Liquid Glass UI. No WebGL or continuous rendering. */
+:root {
+  --glass-surface: rgba(245, 248, 252, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 20px 60px rgba(40, 52, 72, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+[data-theme="dark"] {
+  --glass-surface: rgba(28, 31, 40, 0.80);
+  --glass-border: rgba(255, 255, 255, 0.20);
+  --glass-shadow: 0 22px 64px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.navbar,
+.portfolio-journey :is(.bento-card, .contact-link, .contact-form, .timeline-card),
+.portfolio-journey :is(.signoff, .routing-thread, .chapter-console),
+.case-page :is(.case-example, .case-decision) {
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+.navbar { border-radius: 999px; }
+
+.portfolio-journey .editorial-hero {
+  --hero-ink: #161c2a;
+  --hero-paper: #f1f5fa;
+  --hero-muted: #4e5c6d;
+  --hero-accent: #ac3a32;
+  background: radial-gradient(ellipse at 76% 24%, #bad9e7 0%, transparent 34%), radial-gradient(ellipse at 14% 80%, #d5d5ed 0%, transparent 35%), linear-gradient(125deg, #eef4f8, #e4edf1);
+}
+[data-theme="dark"] .portfolio-journey .editorial-hero {
+  --hero-ink: #f2f5fa;
+  --hero-paper: #111a29;
+  --hero-muted: #bdc9d9;
+  --hero-accent: #ff9a91;
+  background: radial-gradient(ellipse at 76% 24%, #244b64 0%, transparent 40%), radial-gradient(ellipse at 10% 80%, #33344e 0%, transparent 35%), linear-gradient(125deg, #0d1420, #151e2a);
+}
+.portfolio-journey .editorial-hero::before { opacity: 0.15; }
+.portfolio-journey .editorial-hero .hero-name { font-size: clamp(3.2rem, 6.6vw, 7rem); line-height: 0.98; }
+.portfolio-journey .editorial-hero .hero-emphasis { color: var(--hero-ink); }
+.portfolio-journey .editorial-hero .hero-greeting { color: var(--hero-accent); }
+.portfolio-journey .editorial-hero .hero-cta-group .btn {
+  border-radius: 999px;
+  padding: 0.9rem 1.35rem;
+  min-height: 52px;
+}
+.portfolio-journey .editorial-hero .hero-cta-group .btn-secondary {
+  background: var(--glass-surface);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.editorial-hero-proof { padding: 0; }
+.proof-frame--back { inset: -0.8rem 0.8rem 0.8rem -0.8rem; border-radius: 2rem; border-color: var(--glass-border); }
+.proof-card,
+[data-theme="dark"] .proof-card {
+  min-height: 28rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 1.75rem;
+  color: var(--hero-ink);
+  background: var(--glass-surface);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+}
+.proof-card::after { inset: 0.4rem; border: 1px solid var(--glass-border); border-radius: 1.35rem; opacity: 0.5; }
+.proof-card .proof-summary,
+[data-theme="dark"] .proof-card .proof-summary { color: var(--hero-muted); }
+.proof-card .proof-link,
+[data-theme="dark"] .proof-card .proof-link { color: var(--hero-ink); }
+.proof-metrics { border-color: var(--glass-border); }
+.proof-metrics dt, .proof-eyebrow { color: var(--hero-accent); }
+
+.work-chapter { background: radial-gradient(ellipse at 80% 20%, #263d4b 0%, transparent 48%), #111820; }
+.work-chapter--l2 { background: radial-gradient(ellipse at 15% 20%, #32364b 0%, transparent 48%), #151821; }
+.work-chapter :is(.signoff, .routing-thread, .chapter-console) {
+  --text-primary: #f4f4f2;
+  --text-secondary: #d0d5dc;
+  --bg-primary: #121923;
+  --editorial-accent: #ffaaa3;
+  --glass-surface: rgba(27, 35, 45, 0.88);
+  --glass-border: rgba(255,255,255,0.2);
+  color: var(--text-primary);
+}
+.portfolio-journey :is(.contact-link, .btn, .signoff-choices button) { transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portfolio-journey :is(.contact-link, .btn, .signoff-choices button):hover { transform: translateY(-2px); }
+}
+@media (max-width: 760px) {
+  .portfolio-journey .editorial-hero .hero-name { font-size: clamp(3rem, 12vw, 4.7rem); }
+  .editorial-hero-proof { width: 100%; }
+  .proof-card { min-height: 0; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-surface: #f5f8fc; }
+  [data-theme="dark"] { --glass-surface: #202630; }
+  :is(.navbar, .proof-card, .bento-card, .contact-link, .contact-form, .timeline-card, .signoff, .routing-thread, .chapter-console, .case-example, .case-decision) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

@@ -14,3 +14,7 @@ Inspired by the Sanity analysis in [awesome-design-md](https://github.com/VoltAg
 - **Components:** restrained surfaces, crisp borders, clear link and button states. The demonstrations retain their own functional visual hierarchy.
 - **Motion:** short, purposeful interactions only; respect reduced-motion preferences. No continuous decorative canvas animation.
 - **Accessibility:** maintain readable contrast, visible keyboard focus, semantic controls, responsive layouts and 44px minimum touch targets.
+
+## Glass material
+
+The interface takes inspiration from [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs): translucent layers, bright rims and responsive controls. The portfolio uses a CSS interpretation, not that project's React/WebGL renderer. Glass surfaces have readable solid-colour fallbacks and reduced-transparency support; motion remains optional and short.
