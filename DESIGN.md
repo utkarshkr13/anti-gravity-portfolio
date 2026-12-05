@@ -17,4 +17,4 @@ Inspired by the Sanity analysis in [awesome-design-md](https://github.com/VoltAg
 
 ## Glass material
 
-The interface takes inspiration from [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs): translucent layers, bright rims and responsive controls. The portfolio uses a CSS interpretation, not that project's React/WebGL renderer. Glass surfaces have readable solid-colour fallbacks and reduced-transparency support; motion remains optional and short.
+The interface takes inspiration from [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs): translucent layers, bright rims and responsive controls. The landing actions and contact checkbox use the original React/WebGL components, vendored unchanged under `components/liquid-glass`; other glass surfaces use a CSS interpretation. The component license is included with its source. Run `npm ci && npm run build:glass` after changing the React integration. Glass surfaces have readable fallbacks and reduced-transparency support; motion remains optional.

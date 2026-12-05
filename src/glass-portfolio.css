@@ -1,0 +1,7 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "../components/liquid-glass/**/*.{ts,tsx}";
+
+.glass-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.glass-contact-topic { margin: 1rem 0; }
+.glass-contact-topic label { color: var(--text-primary); }

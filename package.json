@@ -1,0 +1,19 @@
+{
+  "name": "utkarsh-portfolio-glass",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:glass": "vite build --config vite.glass.config.js"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.13",
+    "@ui-sdk/react": "0.1.0-beta.13",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "tailwindcss": "^4.0.0",
+    "vite": "^7.0.0"
+  }
+}
