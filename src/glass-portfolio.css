@@ -32,3 +32,18 @@
 [data-theme="light"] .portal-entry [role="slider"], [data-theme="light"] .portal-entry > button { color: #152c3a; background: rgba(255,255,255,0.55); border-color: rgba(34,64,78,0.3); }
 [data-theme="light"] .portal-skip { color: #264e60; }
 @media (prefers-reduced-motion: reduce) { .portal-entry * { transition-duration: 0.01ms !important; } }
+
+/* The entry closes two glass panels, moves to About, then opens them again. */
+.portal-transition { position: fixed; inset: 0; z-index: 20000; pointer-events: none; visibility: hidden; overflow: hidden; }
+.portal-transition > span:not(.portal-transition-mark) { position: absolute; top: 0; bottom: 0; width: 50.2%; background: linear-gradient(130deg, #182c3d, #101721 70%, #263f50); box-shadow: inset 0 0 80px rgba(143,206,231,0.12); }
+.portal-transition > span:first-child { left: 0; transform: translateX(-100%); border-right: 1px solid rgba(220,245,255,0.35); }
+.portal-transition > span:nth-child(2) { right: 0; transform: translateX(100%); border-left: 1px solid rgba(220,245,255,0.35); }
+.portal-transition-mark { position: absolute; left: 50%; top: 50%; color: #eaf7ff; font-size: clamp(3rem, 10vw, 7rem); letter-spacing: -0.08em; font-weight: 600; opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+.portal-transition-active .portal-transition { visibility: visible; pointer-events: auto; }
+.portal-transition-active .portal-transition > span:first-child { animation: portal-left 1.6s cubic-bezier(.65,0,.2,1) both; }
+.portal-transition-active .portal-transition > span:nth-child(2) { animation: portal-right 1.6s cubic-bezier(.65,0,.2,1) both; }
+.portal-transition-active .portal-transition-mark { animation: portal-mark 1.6s ease both; }
+@keyframes portal-left { 0% { transform: translateX(-100%); } 40%, 58% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+@keyframes portal-right { 0% { transform: translateX(100%); } 40%, 58% { transform: translateX(0); } 100% { transform: translateX(100%); } }
+@keyframes portal-mark { 0%, 24%, 78%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.92); } 42%, 60% { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .portal-transition { display: none; } }
