@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import SlideToConfirm from '../components/kokonutui/slide-to-confirm';
 import { GlassActionButton } from '../components/liquid-glass/glass-action-button';
 import { GlassAccordion, GlassAccordionList, GlassAccordionItem, GlassAccordionTrigger, GlassAccordionContent } from '../components/liquid-glass/glass-accordion';
 import { GlassInput } from '../components/liquid-glass/glass-input';
@@ -68,7 +69,7 @@ for (const field of [
   if (root) createRoot(root).render(<GlassInput id={field.id} name={field.name} type={field.type} autoComplete={field.autoComplete} required clearLabel={`Clear ${field.label}`} material="tinted" className="glass-form-input" inputClassName="glass-form-native" />);
 }
 const submitRoot = document.getElementById('glass-contact-submit');
-if (submitRoot) createRoot(submitRoot).render(<GlassButton type="submit" material="tinted" className="glass-submit">Send Message</GlassButton>);
+if (submitRoot) createRoot(submitRoot).render(<SlideToConfirm className="contact-slide" label="Slide to send message" confirmingLabel="Sending" doneLabel="Message sent" onConfirm={() => window.submitPortfolioContact()} />);
 const credentialRoot = document.getElementById('glass-credential');
 if (credentialRoot) createRoot(credentialRoot).render(<GlassButton asChild material="tinted" size="sm" className="glass-credential"><a href="https://learn.microsoft.com/en-us/users/utkarshkumarrajput-4148/credentials/certification/azure-administrator?tab=credentials-tab">View Microsoft credential ↗</a></GlassButton>);
 

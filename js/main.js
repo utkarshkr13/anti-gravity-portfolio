@@ -60,25 +60,35 @@
   const contactForm = document.querySelector('.contact-form');
   const contactFeedback = contactForm?.querySelector('.contact-feedback');
   if (contactForm && contactFeedback) {
-    contactForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const submit = contactForm.querySelector('[type="submit"]');
-      submit.disabled = true;
+    let sending = false;
+    window.submitPortfolioContact = async () => {
+      if (sending) throw new Error('Message already sending');
+      if (!contactForm.reportValidity()) {
+        contactFeedback.textContent = 'Please complete the required fields before sending.';
+        throw new Error('Invalid form');
+      }
+      sending = true;
+      const fallback = contactForm.querySelector('[type="submit"]');
+      if (fallback) fallback.disabled = true;
       contactFeedback.textContent = 'Sending your message…';
       try {
         const response = await fetch(contactForm.action, {
-          method: 'POST',
-          body: new FormData(contactForm),
-          headers: { Accept: 'application/json' },
+          method: 'POST', body: new FormData(contactForm), headers: { Accept: 'application/json' },
         });
         if (!response.ok) throw new Error('Message not accepted');
         contactForm.reset();
         contactFeedback.textContent = 'Thanks! Your message has been sent.';
-      } catch (_) {
+      } catch (error) {
         contactFeedback.textContent = 'Your message could not be sent. Please try again or email hello@utkarsh.ind.in.';
+        throw error;
       } finally {
-        submit.disabled = false;
+        sending = false;
+        if (fallback) fallback.disabled = false;
       }
+    };
+    contactForm.addEventListener('submit', event => {
+      event.preventDefault();
+      window.submitPortfolioContact().catch(() => {});
     });
   }
 

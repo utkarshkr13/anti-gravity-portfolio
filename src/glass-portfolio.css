@@ -1,6 +1,7 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @source "../components/liquid-glass/**/*.{ts,tsx}";
+@source "../components/kokonutui/**/*.{ts,tsx}";
 
 .glass-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 /* The portfolio's unlayered reset overrides Tailwind's layered padding utilities. */
