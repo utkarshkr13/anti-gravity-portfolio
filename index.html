@@ -53,9 +53,9 @@
   <link rel="stylesheet" href="css/portfolio.css?v=polish-1">
   <link rel="stylesheet" href="css/signoff.css?v=1">
   <link rel="stylesheet" href="css/chapters.css?v=contact-card-1">
-  <link rel="stylesheet" href="css/design-system.css?v=10">
+  <link rel="stylesheet" href="css/design-system.css?v=11">
   <link rel="stylesheet" href="css/liquid-glass.css?v=2">
-  <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=12">
+  <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=13">
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,10 +87,10 @@
         <span class="icon-sun"><i data-lucide="sun" style="width:18px;height:18px"></i></span>
         <span class="icon-moon"><i data-lucide="moon" style="width:18px;height:18px"></i></span>
       </button></span>
-      <button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation menu">
+      <span id="glass-menu-toggle"><button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation menu">
         <i data-lucide="menu" style="width:18px;height:18px"></i>
         <span>Menu</span>
-      </button>
+      </button></span>
     </nav>
   </div>
 
@@ -126,10 +126,7 @@
           <p>
             I studied <strong>Electronics and Communication Engineering at VIT</strong>. Outside work, I enjoy photography and Formula 1.
           </p>
-          <details class="portfolio-note">
-            <summary>Pit wall</summary>
-            <p>A Formula 1 pit wall watches timing, tyre wear, and gaps before making a call. Release sign-off has a similar constraint. The next decision depends on what the team knows before the window closes.</p>
-          </details>
+          <div id="glass-pit-wall"><details class="portfolio-note"><summary>Pit wall</summary><p>A Formula 1 pit wall watches timing, tyre wear, and gaps before making a call. Release sign-off has a similar constraint. The next decision depends on what the team knows before the window closes.</p></details></div>
         </div>
       </div>
 
@@ -334,10 +331,7 @@
 
       <p style="margin: 0; flex: 1; text-align: center;">Designed & Built by <a href="#hero">Utkarsh Rajput</a> · 2026</p>
     </div>
-    <details class="portfolio-note">
-      <summary>Site notes</summary>
-      <p>This portfolio uses a restrained editorial design, with subtle motion that respects your device preferences.</p>
-    </details>
+    <div id="glass-site-notes"><details class="portfolio-note"><summary>Site notes</summary><p>This portfolio uses a restrained editorial design, with subtle motion that respects your device preferences.</p></details></div>
   </footer>
   </main>
 
@@ -469,8 +463,8 @@
 
   <!-- ===== App Scripts (deferred) ===== -->
   <script defer src="js/animations.js?v=review-1"></script>
-  <script defer src="js/main.js?v=review-2"></script>
-  <script type="module" src="assets/glass/portfolio-glass.js?v=12"></script>
+  <script defer src="js/main.js?v=review-3"></script>
+  <script type="module" src="assets/glass/portfolio-glass.js?v=13"></script>
 
   <!-- ===== YouTube Background Video ===== -->
   <script>

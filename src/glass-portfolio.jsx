@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { GlassActionButton } from '../components/liquid-glass/glass-action-button';
+import { GlassAccordion, GlassAccordionList, GlassAccordionItem, GlassAccordionTrigger, GlassAccordionContent } from '../components/liquid-glass/glass-accordion';
 import { GlassInput } from '../components/liquid-glass/glass-input';
 import { GlassButton } from '../components/liquid-glass/glass-button';
 import { Checkbox } from '../components/liquid-glass/controls/Checkbox';
@@ -77,4 +78,15 @@ const topRoot = document.getElementById('glass-scroll-top');
 if (topRoot) {
   createRoot(topRoot).render(<GlassButton id="scrollTopBtn" material="tinted" className="scroll-top-btn glass-top-control" aria-label="Scroll to Top">↑</GlassButton>);
   requestAnimationFrame(() => window.dispatchEvent(new Event('glass-controls-ready')));
+}
+
+const menuRoot = document.getElementById('glass-menu-toggle');
+if (menuRoot) createRoot(menuRoot).render(<GlassButton id="navMenuToggle" material="tinted" size="md" className="nav-menu-toggle glass-menu-control" aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation menu">Menu</GlassButton>);
+const notes = [
+  { id: 'glass-pit-wall', title: 'Pit wall', text: 'A Formula 1 pit wall watches timing, tyre wear, and gaps before making a call. Release sign-off has a similar constraint. The next decision depends on what the team knows before the window closes.' },
+  { id: 'glass-site-notes', title: 'Site notes', text: 'This portfolio uses a restrained editorial design, with subtle motion that respects your device preferences.' },
+];
+for (const note of notes) {
+  const root = document.getElementById(note.id);
+  if (root) createRoot(root).render(<GlassAccordion className="glass-note"><GlassAccordionList><GlassAccordionItem value={note.id}><GlassAccordionTrigger>{note.title}</GlassAccordionTrigger><GlassAccordionContent><p>{note.text}</p></GlassAccordionContent></GlassAccordionItem></GlassAccordionList></GlassAccordion>);
 }

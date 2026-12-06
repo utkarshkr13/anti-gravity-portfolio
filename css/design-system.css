@@ -196,3 +196,6 @@
 .glass-credential { background:var(--bg-card); color:var(--text-primary); }
 .glass-theme-control { background:var(--bg-card); color:var(--text-primary); }
 .glass-top-control { background:#f36458; color:#171717; }
+.glass-menu-control { background:var(--bg-card); color:var(--text-primary); }
+.glass-note { color:var(--text-primary); margin-top:1rem; }
+.glass-note p { color:var(--text-primary); line-height:1.6; }

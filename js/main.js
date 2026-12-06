@@ -23,28 +23,27 @@
 
   const sweepCircle = document.getElementById('themeSweepCircle');
   const navbar = document.getElementById('navbar');
-  const navMenuToggle = document.getElementById('navMenuToggle');
-
-  if (navbar && navMenuToggle) {
-    navMenuToggle.addEventListener('click', () => {
-      const isOpen = navbar.classList.toggle('menu-open');
-      navMenuToggle.setAttribute('aria-expanded', String(isOpen));
-      navMenuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+  if (navbar) {
+    navbar.addEventListener('click', event => {
+      const toggle = document.getElementById('navMenuToggle');
+      if (!toggle) return;
+      if (event.target.closest('#navMenuToggle')) {
+        const isOpen = navbar.classList.toggle('menu-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      } else if (event.target.closest('.nav-link')) {
+        navbar.classList.remove('menu-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+      }
     });
-
-    navbar.addEventListener('click', (event) => {
-      if (!event.target.closest('.nav-link')) return;
-      navbar.classList.remove('menu-open');
-      navMenuToggle.setAttribute('aria-expanded', 'false');
-      navMenuToggle.setAttribute('aria-label', 'Open navigation menu');
-    });
-
-    document.addEventListener('keydown', (event) => {
+    document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || !navbar.classList.contains('menu-open')) return;
       navbar.classList.remove('menu-open');
-      navMenuToggle.setAttribute('aria-expanded', 'false');
-      navMenuToggle.setAttribute('aria-label', 'Open navigation menu');
-      navMenuToggle.focus();
+      const toggle = document.getElementById('navMenuToggle');
+      toggle?.setAttribute('aria-expanded', 'false');
+      toggle?.setAttribute('aria-label', 'Open navigation menu');
+      toggle?.focus();
     });
   }
 
