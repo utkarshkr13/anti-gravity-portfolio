@@ -78,9 +78,11 @@
         if (!response.ok) {
           const detail = await response.json().catch(() => ({}));
           console.warn('Contact form rejected by Formspree', response.status, (detail.errors || []).map(item => item.code));
+          const codes = (detail.errors || []).map(item => item.code);
           const unavailable = response.status === 404 || response.status === 410;
           const limited = response.status === 429;
-          const message = limited ? 'Too many messages were sent. Please wait a little and try again.' :
+          const message = codes.includes('TYPE_EMAIL') ? 'Please enter a valid email address, such as name@example.com.' :
+            limited ? 'Too many messages were sent. Please wait a little and try again.' :
             unavailable ? 'The contact form is unavailable right now.' :
             'The contact form could not accept your message. Please try again.';
           throw new Error(message);
