@@ -425,6 +425,11 @@ initCoverFlow(document.querySelector('[data-carousel="collection"]'), musicColle
     if (!response.ok) throw new Error('Rotation unavailable');
     const data = await response.json();
     if (!Array.isArray(data.tracks) || !data.tracks.length || !data.tracks.every(item => item.title && item.artist && item.url && item.art)) throw new Error('Invalid rotation');
+    const synced = new Date(data.lastSyncedAt);
+    if (data.lastSyncedAt && Number.isFinite(synced.getTime())) {
+      const formatted = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(synced);
+      container.querySelector('[data-sync]').textContent = `Auto updates · Last updated ${formatted}`;
+    }
     initCoverFlow(container, data.tracks);
   } catch (_) {
     container.querySelector('[data-status]').textContent = 'On Repeat is temporarily unavailable.';

@@ -4,6 +4,7 @@ Spotify's public embed is not a stable data API. Fail closed if its format chang
 never replace a working collection with incomplete data.
 """
 import concurrent.futures
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -58,7 +59,7 @@ def main():
         raise ValueError(f'Unexpected playlist length: {len(items)}')
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         tracks = list(pool.map(make_track, items))
-    data = json.dumps({'playlist': f'https://open.spotify.com/playlist/{PLAYLIST_ID}', 'tracks': tracks}, ensure_ascii=False, indent=2) + '\n'
+    data = json.dumps({'playlist': f'https://open.spotify.com/playlist/{PLAYLIST_ID}', 'lastSyncedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'tracks': tracks}, ensure_ascii=False, indent=2) + '\n'
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=TARGET.parent, delete=False) as f:
         f.write(data)

@@ -285,3 +285,5 @@
 [data-theme="light"] .initial-loading-mark { color:#173246; }
 #glass-hero-actions .portal-entry > button[data-glass-ready] { background:rgba(22,34,47,.84) !important; border-color:rgba(255,255,255,.38) !important; box-shadow:0 8px 26px rgba(0,0,0,.18) !important; }
 [data-theme="light"] #glass-hero-actions .portal-entry > button[data-glass-ready] { background:rgba(255,255,255,.82) !important; border-color:rgba(34,64,78,.3) !important; }
+
+.music-sync { margin:.3rem 0 0; color:var(--text-secondary); font-size:.75rem; line-height:1.4; }
