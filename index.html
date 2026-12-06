@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="css/chapters.css?v=contact-card-1">
   <link rel="stylesheet" href="css/design-system.css?v=18">
   <link rel="stylesheet" href="css/liquid-glass.css?v=2">
-  <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=17">
+  <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=18">
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,34 +134,18 @@
             The work involved understanding what users needed, writing it clearly, and following it through with engineering and QA. When tracking work became a problem of its own, I started building tools to help.
           </p>
           <p>
-            I studied <strong>Electronics and Communication Engineering at VIT</strong>. Outside work, I enjoy photography and Formula 1.
+            I studied <strong>Electronics and Communication Engineering at VIT</strong>.
           </p>
         </div>
       </div>
 
-      <!-- Bento Card 2: Photo gallery -->
+      <!-- Portrait -->
       <div class="bento-card bento-slider reveal-right">
         <div class="about-image-wrap">
-          <div class="about-slider" id="aboutSlider">
-            <div class="about-slide active" data-color="130, 132, 138">
-              <img src="assets/profile.jpg" alt="Utkarsh Kumar Rajput" loading="lazy">
+          <div class="about-slider">
+            <div class="about-slide active">
+              <img src="assets/pf-5.jpeg" alt="Utkarsh Rajput standing in a snowy landscape" width="1600" height="1600" loading="lazy">
             </div>
-            <div class="about-slide" data-color="140, 119, 103">
-              <img src="assets/pf-3.jpeg" alt="Utkarsh Kumar Rajput Photography" loading="lazy">
-            </div>
-            <div class="about-slide" data-color="59, 59, 49">
-              <img src="assets/pf-4.jpeg" alt="Utkarsh beside a waterfall" width="1024" height="1280" loading="lazy">
-            </div>
-            <div class="about-slide" data-color="147, 155, 161">
-              <img src="assets/pf-5.jpeg" alt="Utkarsh Kumar Rajput Photography" loading="lazy">
-            </div>
-          </div>
-          <!-- Progress Indicators -->
-          <div class="slider-indicators" id="sliderIndicators">
-            <div class="indicator-dot active"><div class="indicator-fill"></div></div>
-            <div class="indicator-dot"><div class="indicator-fill"></div></div>
-            <div class="indicator-dot"><div class="indicator-fill"></div></div>
-            <div class="indicator-dot"><div class="indicator-fill"></div></div>
           </div>
         </div>
       </div>
@@ -193,6 +177,9 @@
       <p class="current-work-lead">From an idea to a tool people can actually use.</p>
       <p>I’m exploring AI-assisted development and practical automation, with a focus on turning complex workflows into clearer, more useful experiences.</p>
     </div>
+    <div id="ai-tool-carousel" class="ai-tools"></div>
+    <link rel="stylesheet" href="css/ai-tools-carousel.css?v=1">
+    <script defer src="js/ai-tools-carousel.js?v=1"></script>
   </section>
 
   <!-- ===== Experience Section ===== -->
@@ -303,7 +290,7 @@
               <span class="ticket-side ticket-back"><span class="ticket-qr-frame"><img src="assets/linkedin_qr.png" width="168" height="168" alt="" loading="lazy"></span><span class="ticket-back-title">Connect on LinkedIn</span><span class="ticket-back-hint">Tap to flip back</span></span>
             </button>
           </div>
-          <div class="contact-ticket-caption"><span>Scan to connect on LinkedIn</span></div>
+          <div class="contact-ticket-caption"><div id="resume-download"><a href="assets/Utkarsh_Rajput-cv.pdf" download>Download résumé</a></div><p class="resume-download-feedback" role="status" aria-live="polite"></p></div>
         </div>
       </div>
 
@@ -468,7 +455,7 @@
   <!-- ===== App Scripts (deferred) ===== -->
   <script defer src="js/animations.js?v=review-1"></script>
   <script defer src="js/main.js?v=review-6"></script>
-  <script type="module" src="assets/glass/portfolio-glass.js?v=17"></script>
+  <script type="module" src="assets/glass/portfolio-glass.js?v=18"></script>
 
   <!-- ===== YouTube Background Video ===== -->
   <script>

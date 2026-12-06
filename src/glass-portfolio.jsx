@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import SlideToConfirm from '../components/kokonutui/slide-to-confirm';
+import { DownloadButton } from '../components/motion/download-button';
 import { GlassActionButton } from '../components/liquid-glass/glass-action-button';
 import { GlassInput } from '../components/liquid-glass/glass-input';
 import { GlassButton } from '../components/liquid-glass/glass-button';
@@ -88,4 +89,46 @@ for (const item of [
 ]) {
   const root = document.getElementById(item.id);
   if (root) createRoot(root).render(<GlassButton asChild material="tinted" size="lg" className="glass-contact-card"><a href={item.href} className="contact-link" target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined}><span className="contact-link-label">{item.label}</span><strong className="contact-link-value">{item.value}</strong></a></GlassButton>);
+}
+
+// The file is served from the same origin so the progress indicator reflects actual bytes.
+const resumeRoot = document.getElementById('resume-download');
+if (resumeRoot) {
+  const feedback = document.querySelector('.resume-download-feedback');
+  async function downloadResume(report) {
+    if (feedback) feedback.textContent = '';
+    try {
+      const response = await fetch('assets/Utkarsh_Rajput-cv.pdf');
+      if (!response.ok) throw new Error('Unable to download résumé');
+      const total = Number(response.headers.get('content-length'));
+      const chunks = [];
+      if (response.body) {
+        const reader = response.body.getReader();
+        let loaded = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          loaded += value.byteLength;
+          if (Number.isFinite(total) && total > 0) report(Math.min(loaded / total, 1));
+        }
+      } else {
+        chunks.push(await response.arrayBuffer());
+      }
+      const blob = new Blob(chunks, { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Utkarsh_Rajput-cv.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      report(1);
+    } catch (error) {
+      if (feedback) feedback.textContent = 'Could not download the résumé. Please try again.';
+      throw error;
+    }
+  }
+  createRoot(resumeRoot).render(<DownloadButton onDownload={downloadResume} labels={{ download: 'Download résumé' }} className="resume-download-button" />);
 }

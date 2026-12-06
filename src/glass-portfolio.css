@@ -2,6 +2,7 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @source "../components/liquid-glass/**/*.{ts,tsx}";
 @source "../components/kokonutui/**/*.{ts,tsx}";
+@source "../components/motion/**/*.{ts,tsx}";
 
 .glass-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 /* The portfolio's unlayered reset overrides Tailwind's layered padding utilities. */
@@ -36,3 +37,9 @@
 [data-theme="light"] .portal-skip { color: #264e60; }
 @media (prefers-reduced-motion: reduce) { .portal-entry * { transition-duration: 0.01ms !important; } }
 
+
+/* BEUI download control, using the portfolio's existing theme. */
+#resume-download .resume-download-button { height: 44px; padding: 0 1rem; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-color-hover); border-radius: 999px; cursor: pointer; }
+#resume-download .resume-download-button:focus-visible { outline: 3px solid var(--editorial-accent); outline-offset: 4px; }
+#resume-download .resume-download-button > span[aria-hidden="true"] { background: #44798a; color: #fff; }
+.resume-download-feedback { margin: .4rem 0 0; color: var(--text-secondary); font-size: .75rem; line-height: 1.4; }
