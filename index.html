@@ -53,9 +53,9 @@
   <link rel="stylesheet" href="css/portfolio.css?v=polish-1">
   <link rel="stylesheet" href="css/signoff.css?v=1">
   <link rel="stylesheet" href="css/chapters.css?v=contact-card-1">
-  <link rel="stylesheet" href="css/design-system.css?v=11">
+  <link rel="stylesheet" href="css/design-system.css?v=12">
   <link rel="stylesheet" href="css/liquid-glass.css?v=2">
-  <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=13">
+  <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=14">
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,7 +126,6 @@
           <p>
             I studied <strong>Electronics and Communication Engineering at VIT</strong>. Outside work, I enjoy photography and Formula 1.
           </p>
-          <div id="glass-pit-wall"><details class="portfolio-note"><summary>Pit wall</summary><p>A Formula 1 pit wall watches timing, tyre wear, and gaps before making a call. Release sign-off has a similar constraint. The next decision depends on what the team knows before the window closes.</p></details></div>
         </div>
       </div>
 
@@ -283,18 +282,8 @@
     <h2 class="section-title" id="contact-title">Contact</h2>
     <div class="contact-layout">
       <div class="contact-links">
-        <a href="mailto:hello@utkarsh.ind.in" class="contact-link">
-          <div class="contact-link-icon"><i data-lucide="mail" style="width:22px;height:22px"></i></div>
-          <div class="contact-link-label">Email</div>
-          <div class="contact-link-value">hello@utkarsh.ind.in</div>
-        </a>
-        <a href="https://www.linkedin.com/in/utkarsh-kumar-rajput-76b673232/" target="_blank" rel="noopener noreferrer" class="contact-link">
-          <div class="contact-link-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-          </div>
-          <div class="contact-link-label">LinkedIn</div>
-          <div class="contact-link-value">Utkarsh Kumar Rajput</div>
-        </a>
+        <div id="glass-contact-link-email" class="glass-contact-link-root"><a href="mailto:hello@utkarsh.ind.in" class="contact-link"><span>Email</span><strong>hello@utkarsh.ind.in</strong></a></div>
+        <div id="glass-contact-link-linkedin" class="glass-contact-link-root"><a href="https://www.linkedin.com/in/utkarsh-kumar-rajput-76b673232/" target="_blank" rel="noopener noreferrer" class="contact-link"><span>LinkedIn</span><strong>Utkarsh Kumar Rajput</strong></a></div>
 
         <figure class="contact-qr">
           <img src="assets/linkedin_qr.png" width="112" height="112" alt="QR code for Utkarsh Kumar Rajput’s LinkedIn profile" loading="lazy">
@@ -464,7 +453,7 @@
   <!-- ===== App Scripts (deferred) ===== -->
   <script defer src="js/animations.js?v=review-1"></script>
   <script defer src="js/main.js?v=review-3"></script>
-  <script type="module" src="assets/glass/portfolio-glass.js?v=13"></script>
+  <script type="module" src="assets/glass/portfolio-glass.js?v=14"></script>
 
   <!-- ===== YouTube Background Video ===== -->
   <script>

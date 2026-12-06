@@ -199,3 +199,5 @@
 .glass-menu-control { background:var(--bg-card); color:var(--text-primary); }
 .glass-note { color:var(--text-primary); margin-top:1rem; }
 .glass-note p { color:var(--text-primary); line-height:1.6; }
+.glass-contact-link-root { display:contents; }
+.contact-links .glass-contact-card { min-height:110px; height:auto; width:100%; padding:1rem; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.4rem; white-space:normal; background:var(--bg-card); color:var(--text-primary); }
