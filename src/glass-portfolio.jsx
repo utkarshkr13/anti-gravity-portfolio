@@ -40,12 +40,13 @@ if (topic) {
   createRoot(topic).render(<ContactTopic />);
 }
 
-const musicControls = document.getElementById('glass-music-controls');
-if (musicControls) {
-  createRoot(musicControls).render(
+document.querySelectorAll('[data-glass-controls]').forEach((controls) => {
+  const name = controls.closest('[data-carousel]')?.getAttribute('aria-label') || 'music';
+  createRoot(controls).render(
     <>
-      <GlassButton material="tinted" size="md" className="music-glass-button" id="musicPrev" aria-label="Previous album">‹</GlassButton>
-      <GlassButton material="tinted" size="md" className="music-glass-button" id="musicNext" aria-label="Next album">›</GlassButton>
+      <GlassButton material="tinted" size="md" className="music-glass-button" data-action="previous" aria-label={`Previous item in ${name}`}>‹</GlassButton>
+      <GlassButton material="tinted" size="md" className="music-glass-button" data-action="next" aria-label={`Next item in ${name}`}>›</GlassButton>
+      <GlassButton material="tinted" size="md" className="music-glass-button music-pause-button" data-action="toggle" aria-label={`Pause ${name} rotation`}>Pause</GlassButton>
     </>
   );
-}
+});

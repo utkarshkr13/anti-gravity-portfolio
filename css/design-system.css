@@ -166,3 +166,23 @@
 .music-controls .music-glass-button { min-width:44px; width:44px; height:44px; padding:0; border:1px solid rgba(255,255,255,.28); background:#27313f; color:#f7f9fb !important; font-size:1.4rem; }
 [data-theme="light"] .music-controls .music-glass-button { background:#e7edf1; border-color:#afbdc7; color:#172c3a !important; }
 @media(max-width:600px) { .music-meta-row { gap:1rem; } .music-details h3 { font-size:1.1rem; } .music-controls { gap:8px; } }
+
+/* Two open Cover Flow rows. Controls stay in a fixed column as titles change. */
+.music-player { padding:clamp(1rem,2.5vw,2rem) 0; background:transparent; border:0; border-radius:0; box-shadow:none; color:var(--text-primary); }
+.music-player + .music-player { margin-top:clamp(2rem,5vw,5rem); }
+.music-flow-heading { color:var(--text-secondary); align-items:baseline; }
+.music-flow-heading h3 { color:var(--text-primary); font-size:clamp(1.1rem,2vw,1.5rem); letter-spacing:-.03em; }
+.music-details { width:min(32rem,100%); min-width:0; text-align:center; }
+.music-details h4 { color:var(--text-primary); font-size:clamp(1.1rem,2vw,1.6rem); line-height:1.2; margin:.2rem 0; overflow-wrap:anywhere; }
+.music-details p { color:var(--text-secondary); }
+.music-details a { color:var(--text-primary); }
+.music-meta-row { display:grid; grid-template-columns:minmax(0,32rem) auto; gap:1.5rem; justify-content:center; }
+.music-controls { flex-wrap:nowrap; }
+.music-controls .music-pause-button { width:auto; min-width:64px; padding:0 12px; font-size:.75rem; }
+.music-pause-button[data-paused="true"] span { visibility:hidden; }
+.music-pause-button[data-paused="true"]::after { content:'Resume'; position:absolute; visibility:visible; }
+.music-status { text-align:center; color:var(--text-secondary); }
+@media(max-width:600px) { .music-meta-row { grid-template-columns:1fr; justify-items:center; gap:.75rem; } .music-details { min-height:4.8rem; } }
+.music-controls .music-pause-button { font-size:0 !important; position:relative; }
+.music-pause-button::after { content:'Pause'; position:absolute; font-size:.75rem; }
+.music-pause-button[data-paused="true"]::after { content:'Resume'; }

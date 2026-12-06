@@ -169,48 +169,41 @@ let musicCollection = [
   }
 ];
 
-(async () => {
-  try {
-    const rotationUrl = ['localhost', '127.0.0.1'].includes(location.hostname)
-      ? 'assets/music-rotation.json'
-      : 'https://raw.githubusercontent.com/utkarshkr13/anti-gravity-portfolio/main/assets/music-rotation.json';
-    const response = await fetch(rotationUrl, { cache: 'no-cache' });
-    if (response.ok) {
-      const data = await response.json();
-      if (Array.isArray(data.tracks) && data.tracks.length && data.tracks.every(item => item.title && item.artist && item.url && item.art)) musicCollection = data.tracks;
-    }
-  } catch (_) { /* Keep the curated collection if the refresh file is unavailable. */ }
-  const track = document.getElementById('musicTrack');
-  if (!track || !musicCollection.length) return;
-  const album = document.getElementById('musicAlbum');
-  const artist = document.getElementById('musicArtist');
-  const listen = document.getElementById('musicListen');
-  const count = document.getElementById('musicCount');
+function initCoverFlow(container, items) {
+  if (!container || !items.length) return;
+  const track = container.querySelector('[data-track]');
+  const title = container.querySelector('[data-title]');
+  const artist = container.querySelector('[data-artist]');
+  const listen = container.querySelector('[data-listen]');
+  const count = container.querySelector('[data-count]');
+  const controls = container.querySelector('[data-glass-controls]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let selected = 0;
-  const buttons = musicCollection.map((item, index) => {
+  let paused = reducedMotion.matches;
+  let hovered = false;
+  let focused = false;
+  let visible = false;
+  const buttons = items.map((item, index) => {
     const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'music-item';
+    button.type = 'button'; button.className = 'music-item';
     button.setAttribute('aria-label', `${item.title} by ${item.artist}`);
-    if (item.art) {
-      const image = document.createElement('img');
-      image.src = item.art; image.alt = ''; image.width = 120; image.height = 120; image.loading = 'lazy';
-      button.append(image);
-    } else { button.textContent = item.title; }
+    const image = document.createElement('img');
+    image.src = item.art; image.alt = ''; image.width = 300; image.height = 300; image.loading = 'lazy';
+    button.append(image);
     button.addEventListener('click', () => select(index));
     track.append(button);
     return button;
   });
-  function select(index, reveal = true) {
-    selected = (index + musicCollection.length) % musicCollection.length;
-    const item = musicCollection[selected];
-    album.textContent = item.title; artist.textContent = item.artist;
-    count.textContent = `${String(selected + 1).padStart(2, '0')} / ${musicCollection.length}`;
+  function select(index) {
+    selected = (index + items.length) % items.length;
+    const item = items[selected];
+    title.textContent = item.title; artist.textContent = item.artist;
+    count.textContent = `${String(selected + 1).padStart(2, '0')} / ${items.length}`;
     listen.href = item.url; listen.setAttribute('aria-label', `Find ${item.title} by ${item.artist} on Spotify`);
     buttons.forEach((button, i) => {
       let offset = i - selected;
-      if (offset > musicCollection.length / 2) offset -= musicCollection.length;
-      if (offset < -musicCollection.length / 2) offset += musicCollection.length;
+      if (offset > items.length / 2) offset -= items.length;
+      if (offset < -items.length / 2) offset += items.length;
       button.hidden = Math.abs(offset) > 4;
       button.style.setProperty('--offset', offset);
       button.style.setProperty('--distance', Math.abs(offset));
@@ -220,10 +213,18 @@ let musicCollection = [
       button.tabIndex = Math.abs(offset) <= 4 ? 0 : -1;
     });
   }
-  document.getElementById('glass-music-controls').addEventListener('click', event => {
-    const button = event.target.closest('button');
-    if (button?.id === 'musicPrev') select(selected - 1);
-    if (button?.id === 'musicNext') select(selected + 1);
+  function syncPause() {
+    const toggle = controls.querySelector('[data-action="toggle"]');
+    if (!toggle) return;
+    toggle.setAttribute('aria-label', `${paused ? 'Resume' : 'Pause'} ${container.getAttribute('aria-label')} rotation`);
+    // The glass component owns the label; use a separate visual state for its text.
+    toggle.dataset.paused = String(paused);
+  }
+  controls.addEventListener('click', event => {
+    const action = event.target.closest('button')?.dataset.action;
+    if (action === 'previous') select(selected - 1);
+    if (action === 'next') select(selected + 1);
+    if (action === 'toggle') { paused = !paused; syncPause(); }
   });
   track.addEventListener('keydown', event => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
@@ -238,5 +239,33 @@ let musicCollection = [
     if (Math.abs(distance) > 40) select(selected + (distance < 0 ? 1 : -1));
     touchStartX = null;
   }, { passive: true });
-  select(0, false);
+  container.addEventListener('mouseenter', () => { hovered = true; });
+  container.addEventListener('mouseleave', () => { hovered = false; });
+  container.addEventListener('focusin', () => { focused = true; });
+  container.addEventListener('focusout', event => { focused = container.contains(event.relatedTarget); });
+  reducedMotion.addEventListener('change', event => { if (event.matches) paused = true; syncPause(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, { threshold: .15 }).observe(container);
+  } else { visible = true; }
+  new MutationObserver(syncPause).observe(controls, { childList: true });
+  setInterval(() => { if (!paused && !hovered && !focused && visible && !document.hidden) select(selected + 1); }, 5000);
+  select(0); syncPause();
+}
+
+initCoverFlow(document.querySelector('[data-carousel="collection"]'), musicCollection);
+(async () => {
+  const container = document.querySelector('[data-carousel="repeat"]');
+  try {
+    const rotationUrl = ['localhost', '127.0.0.1'].includes(location.hostname)
+      ? 'assets/music-rotation.json'
+      : 'https://raw.githubusercontent.com/utkarshkr13/anti-gravity-portfolio/main/assets/music-rotation.json';
+    const response = await fetch(rotationUrl, { cache: 'no-cache' });
+    if (!response.ok) throw new Error('Rotation unavailable');
+    const data = await response.json();
+    if (!Array.isArray(data.tracks) || !data.tracks.length || !data.tracks.every(item => item.title && item.artist && item.url && item.art)) throw new Error('Invalid rotation');
+    initCoverFlow(container, data.tracks);
+  } catch (_) {
+    container.querySelector('[data-status]').textContent = 'On Repeat is temporarily unavailable.';
+    container.querySelector('[data-glass-controls]').hidden = true;
+  }
 })();
