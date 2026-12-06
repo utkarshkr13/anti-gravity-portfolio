@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="css/portfolio.css?v=polish-1">
   <link rel="stylesheet" href="css/signoff.css?v=1">
   <link rel="stylesheet" href="css/chapters.css?v=contact-card-1">
-  <link rel="stylesheet" href="css/design-system.css?v=4">
+  <link rel="stylesheet" href="css/design-system.css?v=5">
   <link rel="stylesheet" href="css/liquid-glass.css?v=2">
   <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=8">
   <!-- Preconnect for performance -->
@@ -266,6 +266,15 @@
 
 
   <!-- ===== Contact Section ===== -->
+  <section class="section music-section" id="music" aria-labelledby="music-title">
+    <div class="music-heading"><div><div class="section-label">A little more personal</div><h2 class="section-title" id="music-title">On my rotation.</h2></div><p>A collection of records and songs I keep coming back to.</p></div>
+    <div class="music-player" aria-label="Favorite music collection">
+      <div class="music-display" aria-live="polite"><div class="music-cover" id="musicCover"></div><div class="music-details"><span class="music-eyebrow">THE COLLECTION</span><h3 id="musicAlbum"></h3><p id="musicArtist"></p><a id="musicListen" target="_blank" rel="noopener noreferrer">Find on Spotify ↗</a></div></div>
+      <div class="music-controls"><button type="button" id="musicPrev" aria-label="Previous album">‹</button><span id="musicCount"></span><button type="button" id="musicNext" aria-label="Next album">›</button></div>
+      <div class="music-track" id="musicTrack" aria-label="Choose an album"></div>
+    </div>
+  </section>
+
   <section class="section contact-section" id="contact" aria-labelledby="contact-title">
     <h2 class="section-title" id="contact-title">Contact</h2>
     <div class="contact-layout">
@@ -546,5 +555,6 @@
       document.head.appendChild(tag);
     })();
   </script>
+  <script src="js/music-collection.js?v=1" defer></script>
 </body>
 </html>
