@@ -154,3 +154,15 @@
 .music-controls { margin:1rem auto 0; display:flex; justify-content:center; }
 .music-controls button { color:#1b3542 !important; font-size:1.4rem; }
 @media (prefers-reduced-motion:reduce) { .music-item { transition:none; } }
+
+/* Wider collection with themed, separated controls alongside the selected track. */
+.portfolio-journey .music-section { max-width: none; width:100%; padding-left:clamp(1rem,3vw,3rem); padding-right:clamp(1rem,3vw,3rem); }
+.music-intro .section-title { margin-bottom:1.5rem; }
+.music-track { height:clamp(210px,22vw,360px); perspective:1200px; }
+.music-item { width:clamp(150px,18vw,290px); height:clamp(150px,18vw,290px); transform:translate(-50%,-50%) translateX(calc(var(--offset) * clamp(55px,10vw,180px))) translateZ(calc(var(--distance) * -65px)) rotateY(calc(var(--side) * -48deg)); }
+.music-meta-row { display:flex; justify-content:center; align-items:center; gap:clamp(1.25rem,4vw,4rem); }
+.music-details { text-align:right; }
+.music-controls { margin:0; display:flex; gap:12px; }
+.music-controls .music-glass-button { min-width:44px; width:44px; height:44px; padding:0; border:1px solid rgba(255,255,255,.28); background:#27313f; color:#f7f9fb !important; font-size:1.4rem; }
+[data-theme="light"] .music-controls .music-glass-button { background:#e7edf1; border-color:#afbdc7; color:#172c3a !important; }
+@media(max-width:600px) { .music-meta-row { gap:1rem; } .music-details h3 { font-size:1.1rem; } .music-controls { gap:8px; } }

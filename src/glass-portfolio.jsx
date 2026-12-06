@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { GlassActionButton } from '../components/liquid-glass/glass-action-button';
-import { GlassButtonGroup, GlassButtonGroupItem } from '../components/liquid-glass/glass-button-group';
+import { GlassButton } from '../components/liquid-glass/glass-button';
 import { Checkbox } from '../components/liquid-glass/controls/Checkbox';
 import './glass-portfolio.css';
 
@@ -43,9 +43,9 @@ if (topic) {
 const musicControls = document.getElementById('glass-music-controls');
 if (musicControls) {
   createRoot(musicControls).render(
-    <GlassButtonGroup size="lg" aria-label="Browse albums">
-      <GlassButtonGroupItem id="musicPrev" aria-label="Previous album">‹</GlassButtonGroupItem>
-      <GlassButtonGroupItem id="musicNext" aria-label="Next album">›</GlassButtonGroupItem>
-    </GlassButtonGroup>
+    <>
+      <GlassButton material="tinted" size="md" className="music-glass-button" id="musicPrev" aria-label="Previous album">‹</GlassButton>
+      <GlassButton material="tinted" size="md" className="music-glass-button" id="musicNext" aria-label="Next album">›</GlassButton>
+    </>
   );
 }

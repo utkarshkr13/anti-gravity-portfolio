@@ -1,4 +1,4 @@
-const musicCollection = [
+let musicCollection = [
   {
     "title": "Radhimaa",
     "artist": "Sai Abhyankkar",
@@ -169,7 +169,17 @@ const musicCollection = [
   }
 ];
 
-(() => {
+(async () => {
+  try {
+    const rotationUrl = ['localhost', '127.0.0.1'].includes(location.hostname)
+      ? 'assets/music-rotation.json'
+      : 'https://raw.githubusercontent.com/utkarshkr13/anti-gravity-portfolio/main/assets/music-rotation.json';
+    const response = await fetch(rotationUrl, { cache: 'no-cache' });
+    if (response.ok) {
+      const data = await response.json();
+      if (Array.isArray(data.tracks) && data.tracks.length && data.tracks.every(item => item.title && item.artist && item.url && item.art)) musicCollection = data.tracks;
+    }
+  } catch (_) { /* Keep the curated collection if the refresh file is unavailable. */ }
   const track = document.getElementById('musicTrack');
   if (!track || !musicCollection.length) return;
   const album = document.getElementById('musicAlbum');
