@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="css/portfolio.css?v=polish-1">
   <link rel="stylesheet" href="css/signoff.css?v=1">
   <link rel="stylesheet" href="css/chapters.css?v=contact-card-1">
-  <link rel="stylesheet" href="css/design-system.css?v=14">
+  <link rel="stylesheet" href="css/design-system.css?v=15">
   <link rel="stylesheet" href="css/liquid-glass.css?v=2">
   <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=15">
   <!-- Preconnect for performance -->
@@ -285,10 +285,15 @@
         <div id="glass-contact-link-email" class="glass-contact-link-root"><a href="mailto:hello@utkarsh.ind.in" class="contact-link"><span>Email</span><strong>hello@utkarsh.ind.in</strong></a></div>
         <div id="glass-contact-link-linkedin" class="glass-contact-link-root"><a href="https://www.linkedin.com/in/utkarsh-kumar-rajput-76b673232/" target="_blank" rel="noopener noreferrer" class="contact-link"><span>LinkedIn</span><strong>Utkarsh Kumar Rajput</strong></a></div>
 
-        <figure class="contact-qr">
-          <img src="assets/linkedin_qr.png" width="112" height="112" alt="QR code for Utkarsh Kumar Rajput’s LinkedIn profile" loading="lazy">
-          <figcaption>Scan to connect on LinkedIn<br><a class="contact-card-link" href="/contact/">Digital business card</a></figcaption>
-        </figure>
+        <div class="contact-ticket-block">
+          <div class="contact-ticket-stage" id="contactTicketStage">
+            <button class="contact-ticket" id="contactTicket" type="button" aria-pressed="false" aria-label="Show LinkedIn QR code">
+              <span class="ticket-side ticket-front"><span class="ticket-art" data-ticket-depth="0.25"></span><span class="ticket-copy" data-ticket-depth="0.9"><span class="ticket-kicker">LET’S CONNECT</span><strong>Utkarsh<br>Rajput.</strong><span class="ticket-meta">PRODUCT · ANALYTICS <span>Tap to reveal ↗</span></span></span><span class="ticket-glare" aria-hidden="true"></span></span>
+              <span class="ticket-side ticket-back"><span class="ticket-qr-frame"><img src="assets/linkedin_qr.png" width="168" height="168" alt="" loading="lazy"></span><span class="ticket-back-title">Connect on LinkedIn</span><span class="ticket-back-hint">Tap to flip back</span></span>
+            </button>
+          </div>
+          <div class="contact-ticket-caption"><span>Scan to connect on LinkedIn</span><a class="contact-card-link" href="/contact/">Digital business card</a></div>
+        </div>
       </div>
 
       <!-- Inline Contact Form -->
@@ -546,5 +551,6 @@
     })();
   </script>
   <script src="js/music-collection.js?v=5" defer></script>
+  <script src="js/contact-ticket.js?v=1" defer></script>
 </body>
 </html>

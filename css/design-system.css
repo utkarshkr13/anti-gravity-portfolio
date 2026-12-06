@@ -234,3 +234,24 @@
 [data-theme] #primaryNav .glass-nav-link.active { background:#344453 !important; color:#fff !important; }
 [data-theme="dark"] #themeToggle .glass-theme-icon { color:#f6f8fa; }
 [data-theme="light"] #themeToggle .glass-theme-icon { color:#17232c; }
+/* Contact ticket, adapted from DesignBookmark's Parallax Ticket. */
+.contact-ticket-block { grid-column:1 / -1; display:flex; align-items:center; gap:clamp(1rem,3vw,2rem); padding-top:1rem; border-top:1px solid var(--border-color-hover); }
+.contact-ticket-stage { width:184px; height:248px; flex:0 0 184px; perspective:900px; }
+.contact-ticket { position:relative; display:block; width:100%; height:100%; padding:0; border:0; background:transparent; color:inherit; transform-style:preserve-3d; cursor:pointer; }
+.contact-ticket:focus-visible { outline:3px solid var(--editorial-accent); outline-offset:5px; border-radius:18px; }
+.ticket-side { position:absolute; inset:0; display:block; overflow:hidden; border-radius:18px; backface-visibility:hidden; -webkit-backface-visibility:hidden; box-shadow:0 12px 30px rgba(0,0,0,.2); }
+.ticket-front { background:linear-gradient(145deg,#324a5c,#151d28 68%,#10151d); color:#fff; text-align:left; }
+.ticket-art { position:absolute; inset:-20px; background:radial-gradient(circle at 75% 22%,rgba(135,195,213,.45),transparent 30%),linear-gradient(135deg,transparent 25%,rgba(255,255,255,.08) 25%,transparent 55%); }
+.ticket-copy { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:20px; }
+.ticket-kicker { font-size:.58rem; font-weight:700; letter-spacing:.15em; color:#c3dbe3; }
+.ticket-copy strong { font-size:2rem; line-height:.95; letter-spacing:-.05em; }
+.ticket-meta { display:flex; justify-content:space-between; gap:.5rem; font-size:.48rem; font-weight:700; letter-spacing:.06em; color:#dae8ec; }
+.ticket-meta span { white-space:nowrap; }
+.ticket-glare { position:absolute; inset:0; pointer-events:none; opacity:var(--ticket-glare,0); background:radial-gradient(200px circle at var(--ticket-gx,50%) var(--ticket-gy,30%),rgba(255,255,255,.22),transparent 60%); mix-blend-mode:screen; }
+.ticket-back { transform:rotateY(180deg); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6rem; padding:14px; background:var(--bg-card); color:var(--text-primary); }
+.ticket-qr-frame { display:grid; place-items:center; width:142px; height:142px; padding:7px; border-radius:10px; background:#fff; }
+.ticket-qr-frame img { width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
+.ticket-back-title { font-size:.76rem; font-weight:700; }
+.ticket-back-hint { font-size:.64rem; color:var(--text-secondary); }
+.contact-ticket-caption { display:flex; flex-direction:column; align-items:flex-start; gap:.45rem; font-size:.8rem; line-height:1.5; color:var(--text-secondary); }
+@media(max-width:480px) { .contact-ticket-block { flex-direction:column; align-items:center; text-align:center; } .contact-ticket-caption { align-items:center; } }
