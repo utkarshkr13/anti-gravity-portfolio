@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { GlassSlideToConfirm } from '../components/liquid-glass/glass-slide-to-confirm';
 import { GlassActionButton } from '../components/liquid-glass/glass-action-button';
 import { Checkbox } from '../components/liquid-glass/controls/Checkbox';
 import './glass-portfolio.css';
@@ -13,19 +12,11 @@ function enterPortfolio() {
   heading?.focus({ preventScroll: true });
 }
 function PortalEntry() {
-  const [unlocked, setUnlocked] = useState(false);
   return (
     <div className="portal-entry">
-      {!unlocked ? (
-        <GlassSlideToConfirm size="lg" hint={false} shimmer={false} onConfirm={() => setUnlocked(true)}>
-          Slide to unlock
-        </GlassSlideToConfirm>
-      ) : (
-        <GlassActionButton size="lg" pendingLabel="Opening" successLabel="Welcome" onAction={() => {}} sweep={{ from: 'center', colors: ['#102536', '#28566f', '#8ac9e1', '#e8f8ff'], change: enterPortfolio }}>
-          Enter the portfolio
-        </GlassActionButton>
-      )}
-      <a className="portal-skip" href="#about">Skip intro</a>
+      <GlassActionButton size="lg" pendingLabel="Opening" successLabel="Welcome" onAction={() => {}} sweep={{ from: 'center', colors: ['#102536', '#28566f', '#8ac9e1', '#e8f8ff'], change: enterPortfolio }}>
+        Explore the portfolio
+      </GlassActionButton>
     </div>
   );
 }

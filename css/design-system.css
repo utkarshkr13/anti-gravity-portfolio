@@ -81,3 +81,10 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Current work: an editorial bridge between the biography and experience. */
+.current-work { scroll-margin-top: 100px; }
+.current-work-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: start; max-width: 64rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color, rgba(128,128,128,.3)); }
+.current-work-content p { color: var(--text-secondary); line-height: 1.7; font-size: clamp(1rem, 1.3vw, 1.15rem); }
+.current-work-content .current-work-lead { color: var(--text-primary); font-size: clamp(1.4rem, 2.5vw, 2.2rem); line-height: 1.25; letter-spacing: -.035em; }
+@media (max-width: 700px) { .current-work-content { grid-template-columns: 1fr; } }
