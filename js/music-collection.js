@@ -174,7 +174,6 @@ const musicCollection = [
   if (!track || !musicCollection.length) return;
   const album = document.getElementById('musicAlbum');
   const artist = document.getElementById('musicArtist');
-  const cover = document.getElementById('musicCover');
   const listen = document.getElementById('musicListen');
   const count = document.getElementById('musicCount');
   let selected = 0;
@@ -198,16 +197,36 @@ const musicCollection = [
     album.textContent = item.title; artist.textContent = item.artist;
     count.textContent = `${String(selected + 1).padStart(2, '0')} / ${musicCollection.length}`;
     listen.href = item.url; listen.setAttribute('aria-label', `Find ${item.title} by ${item.artist} on Spotify`);
-    cover.replaceChildren();
-    if (item.art) { const image = document.createElement('img'); image.src = item.art; image.alt = `${item.title} cover art`; image.width = 400; image.height = 400; cover.append(image); }
-    else { cover.textContent = item.title; }
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
-    if (reveal) buttons[selected].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    buttons.forEach((button, i) => {
+      let offset = i - selected;
+      if (offset > musicCollection.length / 2) offset -= musicCollection.length;
+      if (offset < -musicCollection.length / 2) offset += musicCollection.length;
+      button.hidden = Math.abs(offset) > 4;
+      button.style.setProperty('--offset', offset);
+      button.style.setProperty('--distance', Math.abs(offset));
+      button.style.setProperty('--side', Math.sign(offset));
+      button.style.zIndex = String(10 - Math.abs(offset));
+      button.setAttribute('aria-pressed', String(i === selected));
+      button.tabIndex = Math.abs(offset) <= 4 ? 0 : -1;
+    });
   }
   document.getElementById('glass-music-controls').addEventListener('click', event => {
     const button = event.target.closest('button');
     if (button?.id === 'musicPrev') select(selected - 1);
     if (button?.id === 'musicNext') select(selected + 1);
   });
+  track.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault(); select(selected + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  let touchStartX = null;
+  track.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', event => {
+    if (touchStartX === null) return;
+    const distance = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(distance) > 40) select(selected + (distance < 0 ? 1 : -1));
+    touchStartX = null;
+  }, { passive: true });
   select(0, false);
 })();
