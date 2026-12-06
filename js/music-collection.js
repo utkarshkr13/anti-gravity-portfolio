@@ -204,7 +204,10 @@ const musicCollection = [
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
     if (reveal) buttons[selected].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
   }
-  document.getElementById('musicPrev').addEventListener('click', () => select(selected - 1));
-  document.getElementById('musicNext').addEventListener('click', () => select(selected + 1));
+  document.getElementById('glass-music-controls').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button?.id === 'musicPrev') select(selected - 1);
+    if (button?.id === 'musicNext') select(selected + 1);
+  });
   select(0, false);
 })();
