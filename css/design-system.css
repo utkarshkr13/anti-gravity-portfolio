@@ -186,3 +186,13 @@
 .music-controls .music-pause-button { font-size:0 !important; position:relative; }
 .music-pause-button::after { content:'Pause'; position:absolute; font-size:.75rem; }
 .music-pause-button[data-paused="true"]::after { content:'Resume'; }
+
+/* Liquid Glass controls take their tint from the active theme. */
+.glass-nav-link { background:transparent; color:var(--text-primary); }
+.glass-nav-link.active { background:rgba(130,150,170,.24); }
+.glass-form-input { width:100%; background:var(--bg-card); color:var(--text-primary); }
+.contact-form .glass-form-native { width:100%; background:transparent; color:var(--text-primary); border:0; box-shadow:none; }
+.glass-submit { background:#f36458; color:#171717; }
+.glass-credential { background:var(--bg-card); color:var(--text-primary); }
+.glass-theme-control { background:var(--bg-card); color:var(--text-primary); }
+.glass-top-control { background:#f36458; color:#171717; }

@@ -21,7 +21,6 @@
   const savedTheme = themeStorage.get() || 'dark';
   html.setAttribute('data-theme', savedTheme);
 
-  const toggle = document.getElementById('themeToggle');
   const sweepCircle = document.getElementById('themeSweepCircle');
   const navbar = document.getElementById('navbar');
   const navMenuToggle = document.getElementById('navMenuToggle');
@@ -33,12 +32,11 @@
       navMenuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
     });
 
-    navbar.querySelectorAll('.nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        navbar.classList.remove('menu-open');
-        navMenuToggle.setAttribute('aria-expanded', 'false');
-        navMenuToggle.setAttribute('aria-label', 'Open navigation menu');
-      });
+    navbar.addEventListener('click', (event) => {
+      if (!event.target.closest('.nav-link')) return;
+      navbar.classList.remove('menu-open');
+      navMenuToggle.setAttribute('aria-expanded', 'false');
+      navMenuToggle.setAttribute('aria-label', 'Open navigation menu');
     });
 
     document.addEventListener('keydown', (event) => {
@@ -52,14 +50,13 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      themeStorage.set(next);
-      window.dispatchEvent(new Event('theme-change'));
-    });
-  }
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('#themeToggle')) return;
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    themeStorage.set(next);
+    window.dispatchEvent(new Event('theme-change'));
+  });
 
   const contactForm = document.querySelector('.contact-form');
   const contactFeedback = contactForm?.querySelector('.contact-feedback');
@@ -105,12 +102,11 @@
     window.gsap.ticker.lagSmoothing(0);
   }
 
-  const sectionLinks = [...document.querySelectorAll('.nav-link')].map(link => ({
-    link,
-    section: document.querySelector(link.getAttribute('href'))
-  })).filter(item => item.section);
-
   function updateCurrentSection() {
+    const sectionLinks = [...document.querySelectorAll('.nav-link')].map(link => ({
+      link,
+      section: document.querySelector(link.getAttribute('href'))
+    })).filter(item => item.section);
     const marker = window.innerHeight * 0.4;
     const current = sectionLinks.findLast(item => item.section.getBoundingClientRect().top <= marker);
     sectionLinks.forEach(({ link }) => {
@@ -135,24 +131,16 @@
   });
 
   /* ---------- Scroll to Top Button ---------- */
-  const scrollTopBtn = document.getElementById('scrollTopBtn');
-  if (scrollTopBtn) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) {
-        scrollTopBtn.classList.add('visible');
-      } else {
-        scrollTopBtn.classList.remove('visible');
-      }
-    });
-
-    scrollTopBtn.addEventListener('click', () => {
-      if (lenis) {
-        lenis.scrollTo(0, { duration: 1.5, ease: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    });
+  function updateScrollTop() {
+    document.getElementById('scrollTopBtn')?.classList.toggle('visible', window.scrollY > 300);
   }
+  window.addEventListener('scroll', updateScrollTop, { passive: true });
+  window.addEventListener('glass-controls-ready', updateScrollTop);
+  document.addEventListener('click', event => {
+    if (!event.target.closest('#scrollTopBtn')) return;
+    if (lenis) lenis.scrollTo(0, { duration: 1.5, ease: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    else window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  });
 
   const projectDetailsData = {
     'satellite-crop': {

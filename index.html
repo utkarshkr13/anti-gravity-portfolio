@@ -53,9 +53,9 @@
   <link rel="stylesheet" href="css/portfolio.css?v=polish-1">
   <link rel="stylesheet" href="css/signoff.css?v=1">
   <link rel="stylesheet" href="css/chapters.css?v=contact-card-1">
-  <link rel="stylesheet" href="css/design-system.css?v=9">
+  <link rel="stylesheet" href="css/design-system.css?v=10">
   <link rel="stylesheet" href="css/liquid-glass.css?v=2">
-  <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=11">
+  <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=12">
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,10 +83,10 @@
         <a href="#contact" class="nav-link">Contact</a>
       </div>
       <div class="nav-divider"></div>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+      <span id="glass-theme"><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
         <span class="icon-sun"><i data-lucide="sun" style="width:18px;height:18px"></i></span>
         <span class="icon-moon"><i data-lucide="moon" style="width:18px;height:18px"></i></span>
-      </button>
+      </button></span>
       <button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation menu">
         <i data-lucide="menu" style="width:18px;height:18px"></i>
         <span>Menu</span>
@@ -172,7 +172,7 @@
             <p class="bento-cert-desc">Validates enterprise capability in managing cloud identities, resource governance, virtual networks, and hybrid storage structures.</p>
           </div>
           <div class="bento-cert-actions">
-            <a class="bento-cert-verified" href="https://learn.microsoft.com/en-us/users/utkarshkumarrajput-4148/credentials/certification/azure-administrator?tab=credentials-tab">View Microsoft credential ↗</a>
+            <span id="glass-credential"><a class="bento-cert-verified" href="https://learn.microsoft.com/en-us/users/utkarshkumarrajput-4148/credentials/certification/azure-administrator?tab=credentials-tab">View Microsoft credential ↗</a></span>
           </div>
         </div>
       </div>
@@ -311,18 +311,18 @@
         <p class="contact-disclosure">Your message and contact details are sent to Utkarsh through Formspree.</p>
         <div class="contact-field">
           <label for="contactName">Name</label>
-          <input id="contactName" type="text" name="name" autocomplete="name" required>
+          <div id="glass-contact-name"><input id="contactName" type="text" name="name" autocomplete="name" required></div>
         </div>
         <div class="contact-field">
           <label for="contactEmail">Email</label>
-          <input id="contactEmail" type="email" name="email" autocomplete="email" spellcheck="false" required>
+          <div id="glass-contact-email"><input id="contactEmail" type="email" name="email" autocomplete="email" spellcheck="false" required></div>
         </div>
         <div class="contact-field">
           <label for="contactMessage">Message</label>
           <textarea id="contactMessage" name="message" rows="4" required></textarea>
         </div>
         <div id="glass-contact-topic" class="glass-contact-topic"><label><input type="checkbox" name="hiring_opportunity"> This is about a hiring opportunity</label></div>
-        <button type="submit" class="btn btn-primary">Send Message <i data-lucide="send" style="width:16px;height:16px;margin-left:6px;"></i></button>
+        <div id="glass-contact-submit"><button type="submit" class="btn btn-primary">Send Message</button></div>
         <p class="contact-feedback" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -341,9 +341,9 @@
   </footer>
   </main>
 
-  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to Top">
+  <span id="glass-scroll-top"><button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to Top">
     <i data-lucide="arrow-up" style="width:20px;height:20px"></i>
-  </button>
+  </button></span>
 
   <!-- ===== Command Palette Modal ===== -->
   <div class="cmd-palette" id="cmdPalette" aria-hidden="true" style="display: none;">
@@ -469,8 +469,8 @@
 
   <!-- ===== App Scripts (deferred) ===== -->
   <script defer src="js/animations.js?v=review-1"></script>
-  <script defer src="js/main.js?v=review-1"></script>
-  <script type="module" src="assets/glass/portfolio-glass.js?v=11"></script>
+  <script defer src="js/main.js?v=review-2"></script>
+  <script type="module" src="assets/glass/portfolio-glass.js?v=12"></script>
 
   <!-- ===== YouTube Background Video ===== -->
   <script>

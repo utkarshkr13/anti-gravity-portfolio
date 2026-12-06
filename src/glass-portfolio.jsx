@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { GlassActionButton } from '../components/liquid-glass/glass-action-button';
+import { GlassInput } from '../components/liquid-glass/glass-input';
 import { GlassButton } from '../components/liquid-glass/glass-button';
 import { Checkbox } from '../components/liquid-glass/controls/Checkbox';
 import './glass-portfolio.css';
@@ -50,3 +51,30 @@ document.querySelectorAll('[data-glass-controls]').forEach((controls) => {
     </>
   );
 });
+
+const navRoot = document.getElementById('primaryNav');
+if (navRoot) {
+  const links = [['#about', 'About'], ['#current-work', 'AI work'], ['#experience', 'Work history'], ['#contact', 'Contact']];
+  createRoot(navRoot).render(links.map(([href, label]) => (
+    <GlassButton key={href} asChild size="sm" material="tinted" className="glass-nav-link"><a href={href} className="nav-link">{label}</a></GlassButton>
+  )));
+}
+for (const field of [
+  { root: 'glass-contact-name', id: 'contactName', name: 'name', type: 'text', autoComplete: 'name', label: 'name' },
+  { root: 'glass-contact-email', id: 'contactEmail', name: 'email', type: 'email', autoComplete: 'email', label: 'email' },
+]) {
+  const root = document.getElementById(field.root);
+  if (root) createRoot(root).render(<GlassInput id={field.id} name={field.name} type={field.type} autoComplete={field.autoComplete} required clearLabel={`Clear ${field.label}`} material="tinted" className="glass-form-input" inputClassName="glass-form-native" />);
+}
+const submitRoot = document.getElementById('glass-contact-submit');
+if (submitRoot) createRoot(submitRoot).render(<GlassButton type="submit" material="tinted" className="glass-submit">Send Message</GlassButton>);
+const credentialRoot = document.getElementById('glass-credential');
+if (credentialRoot) createRoot(credentialRoot).render(<GlassButton asChild material="tinted" size="sm" className="glass-credential"><a href="https://learn.microsoft.com/en-us/users/utkarshkumarrajput-4148/credentials/certification/azure-administrator?tab=credentials-tab">View Microsoft credential ↗</a></GlassButton>);
+
+const themeRoot = document.getElementById('glass-theme');
+if (themeRoot) createRoot(themeRoot).render(<GlassButton id="themeToggle" material="tinted" className="theme-toggle glass-theme-control" aria-label="Toggle dark/light mode"><span aria-hidden="true">◐</span></GlassButton>);
+const topRoot = document.getElementById('glass-scroll-top');
+if (topRoot) {
+  createRoot(topRoot).render(<GlassButton id="scrollTopBtn" material="tinted" className="scroll-top-btn glass-top-control" aria-label="Scroll to Top">↑</GlassButton>);
+  requestAnimationFrame(() => window.dispatchEvent(new Event('glass-controls-ready')));
+}
