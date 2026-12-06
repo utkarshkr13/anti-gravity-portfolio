@@ -271,3 +271,17 @@
 #portalScramble .scramble-pending { opacity:.55; }
 #portalScramble::after { content:""; display:inline-block; width:.48em; height:1em; margin-left:.18em; vertical-align:-.15em; background:currentColor; opacity:.7; border-radius:2px; }
 @media (prefers-reduced-motion:reduce) { #portalScramble::after { display:none; } }
+
+/* Keep the arrow inside one uninterrupted entrance button while retaining its sweep. */
+.portal-entry > button > canvas, .portal-entry > button [data-glass-fallback] { display: none !important; }
+.portal-entry > button { position: relative; background: rgba(22, 34, 47, .84) !important; }
+[data-theme="light"] .portal-entry > button { background: rgba(255, 255, 255, .78) !important; }
+
+.initial-loading[hidden] { display:none; }
+.initial-loading { position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem; background:#101925; color:#cbdde6; font-size:.8rem; letter-spacing:.06em; }
+.initial-loading-mark { color:#f4f9fb; font-size:3rem; font-weight:700; line-height:1; letter-spacing:-.08em; }
+.initial-loading-mark span { color:#8dc7df; }
+[data-theme="light"] .initial-loading { background:#edf5f8; color:#365363; }
+[data-theme="light"] .initial-loading-mark { color:#173246; }
+#glass-hero-actions .portal-entry > button[data-glass-ready] { background:rgba(22,34,47,.84) !important; border-color:rgba(255,255,255,.38) !important; box-shadow:0 8px 26px rgba(0,0,0,.18) !important; }
+[data-theme="light"] #glass-hero-actions .portal-entry > button[data-glass-ready] { background:rgba(255,255,255,.82) !important; border-color:rgba(34,64,78,.3) !important; }

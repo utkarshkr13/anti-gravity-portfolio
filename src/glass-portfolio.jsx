@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import SlideToConfirm from '../components/kokonutui/slide-to-confirm';
 import { GlassActionButton } from '../components/liquid-glass/glass-action-button';
-import { GlassAccordion, GlassAccordionList, GlassAccordionItem, GlassAccordionTrigger, GlassAccordionContent } from '../components/liquid-glass/glass-accordion';
 import { GlassInput } from '../components/liquid-glass/glass-input';
 import { GlassButton } from '../components/liquid-glass/glass-button';
 import { Checkbox } from '../components/liquid-glass/controls/Checkbox';
@@ -83,14 +82,6 @@ if (topRoot) {
 
 const menuRoot = document.getElementById('glass-menu-toggle');
 if (menuRoot) createRoot(menuRoot).render(<GlassButton id="navMenuToggle" material="tinted" size="md" className="nav-menu-toggle glass-menu-control" aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation menu">Menu</GlassButton>);
-const notes = [
-  { id: 'glass-site-notes', title: 'Site notes', text: 'This portfolio uses a restrained editorial design, with subtle motion that respects your device preferences.' },
-];
-for (const note of notes) {
-  const root = document.getElementById(note.id);
-  if (root) createRoot(root).render(<GlassAccordion className="glass-note"><GlassAccordionList><GlassAccordionItem value={note.id}><GlassAccordionTrigger>{note.title}</GlassAccordionTrigger><GlassAccordionContent><p>{note.text}</p></GlassAccordionContent></GlassAccordionItem></GlassAccordionList></GlassAccordion>);
-}
-
 for (const item of [
   { id: 'glass-contact-link-email', href: 'mailto:hello@utkarsh.ind.in', label: 'Email', value: 'hello@utkarsh.ind.in' },
   { id: 'glass-contact-link-linkedin', href: 'https://www.linkedin.com/in/utkarsh-kumar-rajput-76b673232/', label: 'LinkedIn', value: 'Utkarsh Kumar Rajput', external: true },

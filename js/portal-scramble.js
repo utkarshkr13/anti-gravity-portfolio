@@ -3,10 +3,11 @@
   const line = document.getElementById('portalScramble');
   if (!line || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const phrases = [
-    'Barça in my heart. Football on my mind.',
-    'Following Lewis Hamilton, lap by lap.',
-    'Chasing light, one photograph at a time.',
-    'Good ideas start with great coffee.'
+    'Business analyst. Product builder.',
+    'Barça fan, through the highs and lows.',
+    'Always rooting for Lewis Hamilton.',
+    'Usually looking for a good photo.',
+    'Always up for a coffee.'
   ];
   const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&*+=/<>';
   let cells = [], clock = 0, index = 0, running = false, hold = 2.6, last = 0, visible = true;

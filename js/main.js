@@ -75,11 +75,21 @@
         const response = await fetch(contactForm.action, {
           method: 'POST', body: new FormData(contactForm), headers: { Accept: 'application/json' },
         });
-        if (!response.ok) throw new Error('Message not accepted');
+        if (!response.ok) {
+          const detail = await response.json().catch(() => ({}));
+          console.warn('Contact form rejected by Formspree', response.status, (detail.errors || []).map(item => item.code));
+          const unavailable = response.status === 404 || response.status === 410;
+          const limited = response.status === 429;
+          const message = limited ? 'Too many messages were sent. Please wait a little and try again.' :
+            unavailable ? 'The contact form is unavailable right now.' :
+            'The contact form could not accept your message. Please try again.';
+          throw new Error(message);
+        }
         contactForm.reset();
         contactFeedback.textContent = 'Thanks! Your message has been sent.';
       } catch (error) {
-        contactFeedback.textContent = 'Your message could not be sent. Please try again or email hello@utkarsh.ind.in.';
+        const reason = error instanceof TypeError ? 'Could not connect to the contact form. Check your connection and try again.' : error.message;
+        contactFeedback.textContent = `${reason || 'Your message could not be sent.'} You can also email hello@utkarsh.ind.in.`;
         throw error;
       } finally {
         sending = false;
