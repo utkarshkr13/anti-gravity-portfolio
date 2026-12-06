@@ -232,3 +232,5 @@
 #primaryNav .glass-nav-link.active { background:#344453 !important; color:#fff !important; }
 #primaryNav .glass-nav-link.active canvas { opacity:0; }
 [data-theme] #primaryNav .glass-nav-link.active { background:#344453 !important; color:#fff !important; }
+[data-theme="dark"] #themeToggle .glass-theme-icon { color:#f6f8fa; }
+[data-theme="light"] #themeToggle .glass-theme-icon { color:#17232c; }
