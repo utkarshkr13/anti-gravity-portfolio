@@ -73,7 +73,7 @@ const credentialRoot = document.getElementById('glass-credential');
 if (credentialRoot) createRoot(credentialRoot).render(<GlassButton asChild material="tinted" size="sm" className="glass-credential"><a href="https://learn.microsoft.com/en-us/users/utkarshkumarrajput-4148/credentials/certification/azure-administrator?tab=credentials-tab">View Microsoft credential ↗</a></GlassButton>);
 
 const themeRoot = document.getElementById('glass-theme');
-if (themeRoot) createRoot(themeRoot).render(<GlassButton id="themeToggle" material="tinted" className="theme-toggle glass-theme-control" aria-label="Toggle dark/light mode"><span aria-hidden="true">◐</span></GlassButton>);
+if (themeRoot) createRoot(themeRoot).render(<GlassButton id="themeToggle" material="tinted" className="theme-toggle glass-theme-control" aria-label="Toggle dark/light mode"><span className="glass-theme-icon" aria-hidden="true"><span className="glass-theme-sun">☀</span><span className="glass-theme-moon">☾</span></span></GlassButton>);
 const topRoot = document.getElementById('glass-scroll-top');
 if (topRoot) {
   createRoot(topRoot).render(<GlassButton id="scrollTopBtn" material="tinted" className="scroll-top-btn glass-top-control" aria-label="Scroll to Top">↑</GlassButton>);
