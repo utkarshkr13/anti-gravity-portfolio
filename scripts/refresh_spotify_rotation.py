@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
+import time
 import urllib.error
 import urllib.request
 
@@ -35,17 +36,30 @@ def entity(kind, identifier):
     return value
 
 
-def make_track(track):
+def make_track(track, cached_art):
     uri = track.get('uri', '')
     if not re.fullmatch(r'spotify:track:[A-Za-z0-9]{22}', uri):
         raise ValueError('Playlist contains unsupported item')
     identifier = uri.rsplit(':', 1)[1]
-    details = entity('track', identifier)
-    images = details.get('visualIdentity', {}).get('image', [])
-    images = [image for image in images if image.get('url', '').startswith('https://')]
-    if not images or not track.get('title') or not track.get('subtitle'):
+    if not track.get('title') or not track.get('subtitle'):
         raise ValueError(f'Missing metadata for track {identifier}')
-    image = max(images, key=lambda item: item.get('maxWidth') or 0)['url']
+    image = None
+    for attempt in range(3):
+        try:
+            details = entity('track', identifier)
+            visual = details.get('visualIdentity') or {}
+            images = visual.get('image') or []
+            images = [item for item in images if item.get('url', '').startswith('https://')]
+            if images:
+                image = max(images, key=lambda item: item.get('maxWidth') or 0)['url']
+                break
+        except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as exc:
+            print(f'Artwork lookup failed for {identifier}: {type(exc).__name__}')
+        if attempt < 2:
+            time.sleep(0.5 * (attempt + 1))
+    if not image:
+        image = cached_art.get(identifier) or 'assets/music-cover-fallback.svg'
+        print(f'Artwork unavailable for {identifier}; using existing art or placeholder.')
     return {'title': track['title'], 'artist': track['subtitle'],
             'url': f'https://open.spotify.com/track/{identifier}', 'art': image}
 
@@ -57,8 +71,18 @@ def main():
     items = playlist.get('trackList', [])
     if not 10 <= len(items) <= 100:
         raise ValueError(f'Unexpected playlist length: {len(items)}')
+    cached_art = {}
+    if TARGET.exists():
+        try:
+            previous = json.loads(TARGET.read_text(encoding='utf-8'))
+            for item in previous.get('tracks', []):
+                match = re.fullmatch(r'https://open\.spotify\.com/track/([A-Za-z0-9]{22})', item.get('url', ''))
+                if match and item.get('art', '').startswith('https://'):
+                    cached_art[match.group(1)] = item['art']
+        except (OSError, ValueError, AttributeError):
+            print('Previous artwork cache unavailable; using fresh metadata.')
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-        tracks = list(pool.map(make_track, items))
+        tracks = list(pool.map(lambda item: make_track(item, cached_art), items))
     data = json.dumps({'playlist': f'https://open.spotify.com/playlist/{PLAYLIST_ID}', 'lastSyncedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'tracks': tracks}, ensure_ascii=False, indent=2) + '\n'
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=TARGET.parent, delete=False) as f:
