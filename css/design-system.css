@@ -287,3 +287,11 @@
 [data-theme="light"] #glass-hero-actions .portal-entry > button[data-glass-ready] { background:rgba(255,255,255,.82) !important; border-color:rgba(34,64,78,.3) !important; }
 
 .music-sync { margin:.3rem 0 0; color:var(--text-secondary); font-size:.75rem; line-height:1.4; }
+
+/* Entrance gate and Heatwave */
+.entry-locked .nav-wrapper, .entry-locked .skip-link, .entry-locked #glass-scroll-top { visibility:hidden; pointer-events:none; }
+.entry-locked { overflow:hidden; }
+#portfolio-content[hidden] { display:none !important; }
+.portfolio-journey .portal-hero { position:relative; overflow:hidden; isolation:isolate; }
+#heatwave-background { position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.45; }
+.portfolio-journey .portal-intro { position:relative; z-index:1; }

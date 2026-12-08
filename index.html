@@ -53,16 +53,17 @@
   <link rel="stylesheet" href="css/portfolio.css?v=polish-1">
   <link rel="stylesheet" href="css/signoff.css?v=1">
   <link rel="stylesheet" href="css/chapters.css?v=contact-card-1">
-  <link rel="stylesheet" href="css/design-system.css?v=18">
+  <link rel="stylesheet" href="css/design-system.css?v=19">
   <link rel="stylesheet" href="css/liquid-glass.css?v=2">
-  <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=18">
+  <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=19">
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap">
-  <noscript><style>.btn-case-study{display:none!important}</style></noscript>
+  <noscript><style>.btn-case-study{display:none!important}#portfolio-content[hidden]{display:block!important}</style></noscript>
 </head>
 <body>
+  <script>document.documentElement.classList.add("entry-locked");</script>
   <div id="initialLoading" class="initial-loading" role="status" aria-live="polite" hidden><span class="initial-loading-mark" aria-hidden="true">U<span>.</span></span><span>Loading portfolio…</span></div>
   <script>
     (() => {
@@ -109,6 +110,7 @@
   <main id="mainContent" tabindex="-1" class="portfolio-journey">
 
   <section class="hero editorial-hero landing-hero portal-hero" id="hero" aria-labelledby="hero-title">
+    <div id="heatwave-background" aria-hidden="true"></div>
     <div class="portal-intro">
       <p class="portal-kicker">Hi, I’m</p>
       <h1 id="hero-title">Utkarsh<span> Rajput.</span></h1>
@@ -117,6 +119,7 @@
     </div>
   </section>
 
+  <div id="portfolio-content" hidden>
   <!-- ===== About Section ===== -->
   <section class="section" id="about">
     <div class="section-label reveal">About Me</div>
@@ -324,6 +327,7 @@
       <p style="margin: 0; flex: 1; text-align: center;">Designed & Built by <a href="#hero">Utkarsh Rajput</a> · 2026</p>
     </div>
   </footer>
+  </div>
   </main>
 
   <span id="glass-scroll-top"><button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to Top">
@@ -455,7 +459,7 @@
   <!-- ===== App Scripts (deferred) ===== -->
   <script defer src="js/animations.js?v=review-1"></script>
   <script defer src="js/main.js?v=review-6"></script>
-  <script type="module" src="assets/glass/portfolio-glass.js?v=18"></script>
+  <script type="module" src="assets/glass/portfolio-glass.js?v=19"></script>
 
   <!-- ===== YouTube Background Video ===== -->
   <script>
@@ -550,5 +554,6 @@
   <script src="js/music-collection.js?v=7" defer></script>
   <script src="js/contact-ticket.js?v=1" defer></script>
   <script src="js/portal-scramble.js?v=2" defer></script>
+  <script src="js/entry-gate.js?v=1" defer></script>
 </body>
 </html>

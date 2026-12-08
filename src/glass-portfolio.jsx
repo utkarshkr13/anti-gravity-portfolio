@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import Heatwave from '../components/heatwave/Heatwave';
 import SlideToConfirm from '../components/kokonutui/slide-to-confirm';
 import { DownloadButton } from '../components/motion/download-button';
 import { GlassActionButton } from '../components/liquid-glass/glass-action-button';
@@ -9,7 +10,10 @@ import { Checkbox } from '../components/liquid-glass/controls/Checkbox';
 import './glass-portfolio.css';
 
 const actions = document.getElementById('glass-hero-actions');
+const heatwaveRoot = document.getElementById('heatwave-background');
+if (heatwaveRoot) createRoot(heatwaveRoot).render(<Heatwave colors={['#4a3a9c', '#8eb2ea', '#6e8c3c', '#d6f2ef', '#f2d48c']} source="bottom" spacing={1} spread={1} heat={1} speed={1} mouseInteraction clickWave />);
 function enterPortfolio() {
+  window.openPortfolioGate?.();
   const about = document.getElementById('about');
   const heading = about?.querySelector('h2');
   about?.scrollIntoView({ behavior: 'instant', block: 'start' });
