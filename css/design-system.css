@@ -334,3 +334,10 @@
 @media (prefers-reduced-motion:reduce) { .nav-wrapper { transition:none; } }
 
 .glass-theme-icon svg { display:block; width:19px; height:19px; }
+
+/* A quiet theme icon within the navigation, without a second glass bubble. */
+#glass-theme #themeToggle[data-glass-host] { width:40px; height:40px; min-width:40px; padding:0; border:0 !important; box-shadow:none !important; background:transparent !important; border-radius:12px; }
+#glass-theme #themeToggle[data-glass-host] > canvas, #glass-theme #themeToggle[data-glass-host] [data-glass-fallback] { display:none !important; }
+#glass-theme #themeToggle[data-glass-host]:hover { background:rgba(110,137,151,.14) !important; }
+#glass-theme #themeToggle[data-glass-host]:focus-visible { outline:2px solid var(--text-primary); outline-offset:2px; }
+#glass-theme .glass-theme-icon svg { width:21px; height:21px; }
