@@ -332,3 +332,5 @@
   #glass-scroll-top { display:none; }
 }
 @media (prefers-reduced-motion:reduce) { .nav-wrapper { transition:none; } }
+
+.glass-theme-icon svg { display:block; width:19px; height:19px; }
