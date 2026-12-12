@@ -313,3 +313,13 @@
 
 /* Temporarily hide AI work and its navigation entry. */
 #current-work[hidden], a[href="#current-work"] { display:none !important; }
+
+/* A soft handoff from the trace into the entrance. */
+.initial-loading { transition: opacity 1.8s ease-in-out; }
+.initial-loading.is-revealing { opacity:0; }
+.initial-loading #loader-react { transition:opacity .9s ease, transform 1.3s cubic-bezier(.22,1,.36,1); }
+.initial-loading.is-revealing #loader-react { opacity:0; transform:translateY(-12px); }
+.intro-waiting .portal-intro { opacity:0; }
+.intro-revealing .portal-intro { animation:portal-soft-reveal 1.8s cubic-bezier(.22,1,.36,1) both; }
+@keyframes portal-soft-reveal { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion:reduce) { .initial-loading, .initial-loading #loader-react { transition:none; } .intro-revealing .portal-intro { animation:none; } }

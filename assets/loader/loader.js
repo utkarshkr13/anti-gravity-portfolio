@@ -16612,7 +16612,7 @@ function Jp() {
   const [i, f] = F.useState(0);
   return F.useEffect(() => {
     const s = [0, 5e3, 5400, 6100].map((r, v) => setTimeout(() => f(v + 1), r));
-    return s.push(setTimeout(() => window.dispatchEvent(new Event("trace:complete")), 8e3)), () => s.forEach(clearTimeout);
+    return s.push(setTimeout(() => window.dispatchEvent(new Event("trace:reveal")), 6100)), () => s.forEach(clearTimeout);
   }, []), /* @__PURE__ */ X.jsxs("div", { className: "trace-intro", children: [
     /* @__PURE__ */ X.jsxs("div", { className: "trace-header", children: [
       /* @__PURE__ */ X.jsxs("span", { className: "trace-brand", children: [

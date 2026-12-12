@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="css/portfolio.css?v=polish-1">
   <link rel="stylesheet" href="css/signoff.css?v=1">
   <link rel="stylesheet" href="css/chapters.css?v=contact-card-1">
-  <link rel="stylesheet" href="css/design-system.css?v=21">
+  <link rel="stylesheet" href="css/design-system.css?v=22">
   <link rel="stylesheet" href="css/liquid-glass.css?v=2">
   <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=20">
   <!-- Preconnect for performance -->
@@ -64,7 +64,7 @@
 <link rel="stylesheet" href="assets/loader/loader.css?v=1">
 </head>
 <body>
-  <script>document.documentElement.classList.add("entry-locked");</script>
+  <script>document.documentElement.classList.add("entry-locked", "intro-waiting");</script>
   <div id="initialLoading" class="initial-loading" role="status" aria-live="polite" hidden><div id="loader-react"><div class="loader-fallback">Visiting utkarsh.ind.in…</div></div></div>
   <script>
     (() => {
@@ -73,14 +73,26 @@
       let minimumElapsed = false;
       let documentReady = document.readyState !== 'loading';
       let traceComplete = false;
-      const finishWhenReady = () => { if (minimumElapsed && documentReady && traceComplete) loading.hidden = true; };
+      let revealing = false;
+      const finishWhenReady = () => {
+        if (!minimumElapsed || !documentReady || !traceComplete || revealing) return;
+        revealing = true;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.documentElement.classList.remove('intro-waiting');
+        document.documentElement.classList.add('intro-revealing');
+        loading.classList.add('is-revealing');
+        setTimeout(() => {
+          loading.hidden = true;
+          document.documentElement.classList.remove('intro-revealing');
+        }, reduced ? 0 : 1900);
+      };
       document.addEventListener('DOMContentLoaded', () => { documentReady = true; finishWhenReady(); }, { once: true });
-      window.addEventListener('trace:complete', () => { traceComplete = true; finishWhenReady(); }, { once: true });
+      window.addEventListener('trace:reveal', () => { traceComplete = true; finishWhenReady(); }, { once: true });
       setTimeout(() => { minimumElapsed = true; finishWhenReady(); }, 5000);
       setTimeout(() => { traceComplete = true; finishWhenReady(); }, 12000);
     })();
   </script>
-  <script type="module" src="assets/loader/loader.js?v=1"></script>
+  <script type="module" src="assets/loader/loader.js?v=2"></script>
 
   <a class="skip-link" href="#mainContent">Skip to content</a>
 

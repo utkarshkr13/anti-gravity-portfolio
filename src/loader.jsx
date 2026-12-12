@@ -7,7 +7,7 @@ function Loader() {
   const [step, setStep] = useState(0);
   useEffect(() => {
     const timers = [0, 5000, 5400, 6100].map((ms, i) => setTimeout(() => setStep(i + 1), ms));
-    timers.push(setTimeout(() => window.dispatchEvent(new Event('trace:complete')), 8000));
+    timers.push(setTimeout(() => window.dispatchEvent(new Event('trace:reveal')), 6100));
     return () => timers.forEach(clearTimeout);
   }, []);
   return <div className="trace-intro">
