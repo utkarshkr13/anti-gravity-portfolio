@@ -61,29 +61,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap">
   <noscript><style>.btn-case-study{display:none!important}#portfolio-content[hidden]{display:block!important}</style></noscript>
+<link rel="stylesheet" href="assets/loader/loader.css?v=1">
 </head>
 <body>
   <script>document.documentElement.classList.add("entry-locked");</script>
-  <div id="initialLoading" class="initial-loading" role="status" aria-live="polite" hidden><div class="loading-trace"><span class="loading-trace-kicker">ONE MOMENT</span><strong>Getting things ready…</strong><div class="loading-trace-line"><span aria-hidden="true">◌</span><span>Making chai. The water has opinions.</span></div><div class="loading-trace-line"><span aria-hidden="true">◌</span><span>Finding a seat on the Mumbai local…</span></div><div class="loading-trace-line"><span aria-hidden="true">◌</span><span>Checking the pit wall. No strategy calls yet.</span></div></div></div>
+  <div id="initialLoading" class="initial-loading" role="status" aria-live="polite" hidden><div id="loader-react"><div class="loader-fallback">Visiting utkarsh.ind.in…</div></div></div>
   <script>
     (() => {
       const loading = document.getElementById('initialLoading');
       loading.hidden = false;
       let minimumElapsed = false;
       let documentReady = document.readyState !== 'loading';
-      const finishWhenReady = () => {
-        if (minimumElapsed && documentReady) loading.hidden = true;
-      };
-      document.addEventListener('DOMContentLoaded', () => {
-        documentReady = true;
-        finishWhenReady();
-      }, { once: true });
-      setTimeout(() => {
-        minimumElapsed = true;
-        finishWhenReady();
-      }, 5000);
+      let traceComplete = false;
+      const finishWhenReady = () => { if (minimumElapsed && documentReady && traceComplete) loading.hidden = true; };
+      document.addEventListener('DOMContentLoaded', () => { documentReady = true; finishWhenReady(); }, { once: true });
+      window.addEventListener('trace:complete', () => { traceComplete = true; finishWhenReady(); }, { once: true });
+      setTimeout(() => { minimumElapsed = true; finishWhenReady(); }, 5000);
+      setTimeout(() => { traceComplete = true; finishWhenReady(); }, 12000);
     })();
   </script>
+  <script type="module" src="assets/loader/loader.js?v=1"></script>
 
   <a class="skip-link" href="#mainContent">Skip to content</a>
 

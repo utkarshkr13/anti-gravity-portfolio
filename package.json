@@ -6,6 +6,7 @@
     "build:glass": "vite build --config vite.glass.config.js"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@ui-sdk/core": "0.1.0-beta.13",
     "@ui-sdk/react": "0.1.0-beta.13",
     "clsx": "^2.1.1",
