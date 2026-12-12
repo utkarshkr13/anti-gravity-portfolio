@@ -68,11 +68,20 @@
   <script>
     (() => {
       const loading = document.getElementById('initialLoading');
-      let finished = false;
-      const reveal = setTimeout(() => { if (!finished) loading.hidden = false; }, 700);
-      const finish = () => { finished = true; clearTimeout(reveal); loading.hidden = true; };
-      document.addEventListener('DOMContentLoaded', finish, { once: true });
-      setTimeout(finish, 6000);
+      loading.hidden = false;
+      let minimumElapsed = false;
+      let documentReady = document.readyState !== 'loading';
+      const finishWhenReady = () => {
+        if (minimumElapsed && documentReady) loading.hidden = true;
+      };
+      document.addEventListener('DOMContentLoaded', () => {
+        documentReady = true;
+        finishWhenReady();
+      }, { once: true });
+      setTimeout(() => {
+        minimumElapsed = true;
+        finishWhenReady();
+      }, 5000);
     })();
   </script>
 
