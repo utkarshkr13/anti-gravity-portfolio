@@ -27,11 +27,11 @@
 // A label that is plain text changes letter by letter, each coming out of a blur and the dark;
 // any other label rises in as one piece.
 //
-// `sweep` is for the one action that turns the whole page (Publish, Pay, Sign in): the page leans
-// in towards where the band will come from (the top of the screen, unless `from` says otherwise)
-// while the action runs, and when it succeeds a band of colour crosses the screen with the next
-// page behind it. It is `sweepPage` of glass-sweep.ts, called from the button, which is left as
-// it is, live, while the page leans in:
+// `sweep` is for the one action that turns the whole page (Publish, Pay, Sign in): when it
+// succeeds a wave of colour gathers where it will leave from (the top of the screen, unless
+// `from` says otherwise), drawing the page a little towards it, and crosses the screen with the
+// next page behind it. It is `sweepPage` of glass-sweep.ts, called from the button, which is left
+// as it is, live, all the while:
 //
 //   <GlassActionButton
 //     pendingLabel="Publishing"
@@ -53,7 +53,7 @@ import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSPropert
 import { flushSync } from 'react-dom'
 
 import { GlassLayer, type GlassMaterial } from './glass-layer'
-import { sweepFrom, sweepPage, type SWEEP, type SweepFrom, type SweepLook } from './glass-sweep'
+import { sweepFrom, sweepPage, type SWEEP, type SweepFrom } from './glass-sweep'
 
 export type GlassActionState = 'idle' | 'pending' | 'success'
 
@@ -69,8 +69,6 @@ export type GlassActionSweep = {
   from?: SweepFrom
   /** Four colours of your own (hex), from the back of the band's wake to its front; `null` is the kit's palette. Default: `SWEEP.colors`. */
   colors?: readonly string[] | null
-  /** What crosses the screen: `wave`, or `band`, the band of colour that came before it. Default: `SWEEP.look`. */
-  look?: SweepLook
   /** Numbers of `SWEEP` for this button's turn alone (a palette of its own, say), as `sweepPage` takes them. `from` and `colors` win over it. */
   tune?: Partial<typeof SWEEP>
 }
@@ -286,7 +284,7 @@ export function GlassActionButton({
     // ring, as a filled button is, it would be a hole of the page's colour in the band.
     const from = sweepFrom(host, turn.from)
     if (material === 'clear') from.under = null
-    if (sweepPage({ ...from, colors: turn.colors, look: turn.look, tune: turn.tune, work, change })) work.catch(fail)
+    if (sweepPage({ ...from, colors: turn.colors, tune: turn.tune, work, change })) work.catch(fail)
     else work.then(change, fail)
   }
 

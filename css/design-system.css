@@ -295,3 +295,18 @@
 .portfolio-journey .portal-hero { position:relative; overflow:hidden; isolation:isolate; }
 #heatwave-background { position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.45; }
 .portfolio-journey .portal-intro { position:relative; z-index:1; }
+
+/* Lightweight trace-style loading state and About highlights. */
+.loading-trace { width:min(88vw, 370px); display:grid; gap:.75rem; padding:1.5rem; border:1px solid var(--border-color-hover); border-radius:1rem; background:var(--bg-card); color:var(--text-primary); letter-spacing:0; }
+.loading-trace-kicker { font-size:.65rem; letter-spacing:.14em; color:var(--text-secondary); }
+.loading-trace strong { font-size:1.1rem; }
+.loading-trace-line { display:flex; gap:.7rem; color:var(--text-secondary); font-size:.8rem; line-height:1.4; }
+.loading-trace-line span:first-child { color:var(--editorial-accent); }
+.about-highlight { color:inherit; background:linear-gradient(transparent 60%, rgba(113,174,148,.35) 60%); padding:0 .04em; }
+
+@media (prefers-reduced-motion:no-preference) {
+  .loading-trace-line span:first-child { animation:trace-spin 1.6s linear infinite; }
+  .about-highlight { background-size:0 100%; background-repeat:no-repeat; transition:background-size .8s ease-out; }
+  .about-highlight.is-visible { background-size:100% 100%; }
+}
+@keyframes trace-spin { to { transform:rotate(360deg); } }

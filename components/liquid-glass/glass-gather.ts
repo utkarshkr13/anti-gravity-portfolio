@@ -114,6 +114,7 @@ uniform vec4  uWave;    // the haze, the crest, the trough and the wake, CSS px
 uniform float uSplit;   // how far apart the colours are read at the crest, CSS px
 uniform vec4  uKeep;    // what is left as it is: its centre and its half size, CSS px (no size: nothing is)
 uniform float uKeepR;   // its corner radius, CSS px
+uniform float uKeepSoft; // how far in from its edge the picture fades out, CSS px (0: at the edge)
 
 vec4 page(vec2 p, float lod) {
   return textureLod(uPage, clamp(p / uRes, vec2(0.0), vec2(1.0)), lod);
@@ -149,10 +150,10 @@ void main() {
   // surface ripples and springs flat. It runs out of the point, every way alike.
   float u = (dist - uFront) / uWidth;
   float crest = exp(-u * u);
-  float trough = exp(-pow((u + 2.6) / 1.4, 2.0));
+  float trough = exp(-pow(abs((u + 2.6) / 1.4), 2.0));
   move -= dir * (crest * uWave.y - trough * uWave.z) * uRing * uScale;
   // Heaviest just behind the crest, easing out ahead of it and over a longer run behind.
-  blur += uWave.w * uScale * uRing * exp(-pow((u * 0.5 + 0.2) / 0.9, 2.0));
+  blur += uWave.w * uScale * uRing * exp(-pow(abs((u * 0.5 + 0.2) / 0.9), 2.0));
 
   move *= within;
   blur *= within;
@@ -162,7 +163,9 @@ void main() {
   // What was pressed is left as it is, live: the page leans in around it.
   if (uKeep.z > 0.0) {
     vec2 q = abs(px - uKeep.xy) - uKeep.zw + uKeepR;
-    shown *= smoothstep(-0.5, 0.5, length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uKeepR);
+    // (A box of room around what was pressed lets the picture go softly, over its room: light
+    // that reaches past the glass, a lit thumb's halo, fades there and is not cut off on a line.)
+    shown *= smoothstep(-0.5 - uKeepSoft, 0.5, length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uKeepR);
   }
   // Where it does not show, the picture is not read at all. (Only this: the lines above stay as
   // they are written. Keeping the ripple's own lines for when a ripple runs would spare three
@@ -232,7 +235,7 @@ function fieldOf(): Field | null {
   if (field !== undefined) return field
   field = null
   const canvas = document.createElement('canvas')
-  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false })
+  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false })
   const picture = document.createElement('canvas')
   const ctx = picture.getContext('2d')
   if (!gl || !ctx) return null
@@ -262,7 +265,7 @@ function fieldOf(): Field | null {
   gl.vertexAttribPointer(attr, 2, gl.FLOAT, false, 0, 0)
   gl.uniform1i(gl.getUniformLocation(program, 'uPage'), 0)
   const at: Field['at'] = {}
-  for (const name of ['uRes', 'uDpr', 'uO', 'uSpan', 'uReach', 'uScale', 'uGather', 'uHaze', 'uFront', 'uWidth', 'uRing', 'uLean', 'uWave', 'uSplit', 'uKeep', 'uKeepR']) at[name] = gl.getUniformLocation(program, name)
+  for (const name of ['uRes', 'uDpr', 'uO', 'uSpan', 'uReach', 'uScale', 'uGather', 'uHaze', 'uFront', 'uWidth', 'uRing', 'uLean', 'uWave', 'uSplit', 'uKeep', 'uKeepR', 'uKeepSoft']) at[name] = gl.getUniformLocation(program, name)
   // Over the page and under everything that opens over it; it takes no press, and no glass pictures it.
   canvas.setAttribute('aria-hidden', 'true')
   canvas.setAttribute('data-glass-skip', '')
@@ -290,6 +293,13 @@ export type GatherOptions = {
   skip?: (element: Element) => boolean
   /** An element left as it is, live, with the page leaning in around it: what was pressed, when it draws itself (glass is in no picture of the page). It is followed where it goes and as it changes size. */
   keep?: Element
+  /**
+   * How far in from `keep`'s edge the picture of the page fades out, in CSS px (default 0: it ends
+   * at the edge). For a `keep` that is a box of empty room around the glass: what the glass casts
+   * into that room (a shadow, the halo of a lit thumb) then fades towards the box's edge, where
+   * the picture would cut it off on a line. Never more than the room: the picture would lie over the glass.
+   */
+  soft?: number
   /** A line of the viewport the field does not reach above (CSS px from its top): what runs by itself up there (a marquee) is left out of the picture, and is not covered by it. */
   above?: number
   /** The blur of the ring around the point, in CSS px (default `GATHER.haze`): a toast asks for a wider one. */
@@ -402,6 +412,7 @@ function play(
   // What is left as it is, is followed for as long as the picture is taken: a button that was
   // pressed changes its size as its label does (GlassActionButton), and the page must not cover it.
   const keepRadius = options.keep ? parseFloat(getComputedStyle(options.keep).borderTopLeftRadius) || 0 : 0
+  const keepSoft = Math.max(0, options.soft ?? 0)
   let keptAt = ''
   const keepWhere = () => {
     const kept = options.keep?.getBoundingClientRect()
@@ -410,9 +421,13 @@ function play(
     keptAt = where
     gl.uniform4f(at.uKeep, kept.left + kept.width / 2 - left, kept.top + kept.height / 2 - top, kept.width / 2, kept.height / 2)
     gl.uniform1f(at.uKeepR, Math.min(kept.width / 2, kept.height / 2, keepRadius))
+    // Its room is as much smaller as it is drawn smaller (a slide that goes in with the page).
+    const drawn = options.keep instanceof HTMLElement && options.keep.offsetWidth ? kept.width / options.keep.offsetWidth : 1
+    gl.uniform1f(at.uKeepSoft, keepSoft * drawn)
   }
   gl.uniform4f(at.uKeep, 0, 0, 0, 0)
   gl.uniform1f(at.uKeepR, 0)
+  gl.uniform1f(at.uKeepSoft, 0)
   keepWhere()
 
   // On the clock, not on the engine's count of frames (which never takes a frame for longer than

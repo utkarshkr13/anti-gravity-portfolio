@@ -32,6 +32,7 @@ if (actions) {
   createRoot(actions).render(<PortalEntry />);
 }
 
+function initializePortfolioControls() {
 const topic = document.getElementById('glass-contact-topic');
 function ContactTopic() {
   const [checked, setChecked] = useState(false);
@@ -136,3 +137,7 @@ if (resumeRoot) {
   }
   createRoot(resumeRoot).render(<DownloadButton onDownload={downloadResume} labels={{ download: 'Download résumé' }} className="resume-download-button" />);
 }
+
+}
+window.addEventListener('portfolio:enter', initializePortfolioControls, { once: true });
+if (!document.documentElement.classList.contains('entry-locked')) initializePortfolioControls();
