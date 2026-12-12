@@ -323,3 +323,12 @@
 .intro-revealing .portal-intro { animation:portal-soft-reveal 1.8s cubic-bezier(.22,1,.36,1) both; }
 @keyframes portal-soft-reveal { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
 @media (prefers-reduced-motion:reduce) { .initial-loading, .initial-loading #loader-react { transition:none; } .intro-revealing .portal-intro { animation:none; } }
+
+/* Keep floating controls clear of content on small screens. */
+@media (max-width: 820px) {
+  .nav-wrapper { transition:transform .25s ease, opacity .25s ease; }
+  .nav-wrapper.mobile-nav-hidden:not(:focus-within) { transform:translateY(-150%); opacity:0; pointer-events:none; }
+  .nav-wrapper.mobile-nav-hidden:not(:focus-within) .navbar { pointer-events:none; }
+  #glass-scroll-top { display:none; }
+}
+@media (prefers-reduced-motion:reduce) { .nav-wrapper { transition:none; } }

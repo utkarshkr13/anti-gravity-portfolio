@@ -151,6 +151,35 @@
     });
   });
 
+  // On phones, hide the floating menu while scrolling down so it does not cover controls.
+  const mobileNav = document.querySelector('.nav-wrapper');
+  let previousNavScroll = window.scrollY;
+  let accumulatedNavDelta = 0;
+  window.addEventListener('scroll', () => {
+    if (!mobileNav) return;
+    const current = Math.max(0, window.scrollY);
+    const delta = current - previousNavScroll;
+    previousNavScroll = current;
+    if (!window.matchMedia('(max-width: 820px)').matches || current < 120) {
+      mobileNav.classList.remove('mobile-nav-hidden');
+      accumulatedNavDelta = 0;
+      return;
+    }
+    // Never let the fixed menu cover the music carousel's buttons.
+    const overlapsControls = Array.from(document.querySelectorAll('.music-controls')).some(controls => {
+      const box = controls.getBoundingClientRect();
+      return box.bottom > 20 && box.top < 100;
+    });
+    if (overlapsControls && !mobileNav.querySelector('.navbar.menu-open')) {
+      mobileNav.classList.add('mobile-nav-hidden');
+      return;
+    }
+    accumulatedNavDelta = Math.sign(delta) === Math.sign(accumulatedNavDelta) ? accumulatedNavDelta + delta : delta;
+    if (Math.abs(accumulatedNavDelta) < 16 || mobileNav.querySelector('.navbar.menu-open')) return;
+    mobileNav.classList.toggle('mobile-nav-hidden', accumulatedNavDelta > 0);
+    accumulatedNavDelta = 0;
+  }, { passive: true });
+
   /* ---------- Scroll to Top Button ---------- */
   function updateScrollTop() {
     document.getElementById('scrollTopBtn')?.classList.toggle('visible', window.scrollY > 300);
