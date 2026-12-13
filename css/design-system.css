@@ -343,3 +343,25 @@
 #glass-theme .glass-theme-icon svg { width:21px; height:21px; }
 
 .portal-entry [data-beam]:has(:focus-visible) { outline: 3px solid var(--text-primary); outline-offset: 4px; }
+
+/* Keep the label and icon together as the entrance action changes state. */
+#glass-hero-actions [data-beam] > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(256px, 82vw);
+  min-height: 56px;
+  padding-inline: 12px !important;
+  gap: 12px;
+}
+#glass-hero-actions button > .overflow-hidden {
+  width: auto !important;
+  flex: none;
+}
+#glass-hero-actions button > .overflow-hidden + span { display: none; }
+#glass-hero-actions button > [data-glass-drop] {
+  position: static;
+  width: 20px;
+  height: 20px;
+  translate: none !important;
+}
