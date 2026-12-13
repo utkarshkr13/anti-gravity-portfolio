@@ -53,9 +53,9 @@
   <link rel="stylesheet" href="css/portfolio.css?v=polish-1">
   <link rel="stylesheet" href="css/signoff.css?v=1">
   <link rel="stylesheet" href="css/chapters.css?v=contact-card-1">
-  <link rel="stylesheet" href="css/design-system.css?v=26">
+  <link rel="stylesheet" href="css/design-system.css?v=27">
   <link rel="stylesheet" href="css/liquid-glass.css?v=2">
-  <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=21">
+  <link rel="stylesheet" href="assets/glass/portfolio-glass.css?v=23">
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,7 +86,7 @@
           document.documentElement.classList.remove('intro-revealing');
         }, reduced ? 0 : 1900);
       };
-      document.addEventListener('DOMContentLoaded', () => { documentReady = true; finishWhenReady(); }, { once: true });
+      document.addEventListener('readystatechange', () => { documentReady = true; finishWhenReady(); }, { once: true });
       window.addEventListener('trace:reveal', () => { traceComplete = true; finishWhenReady(); }, { once: true });
       setTimeout(() => { minimumElapsed = true; finishWhenReady(); }, 5000);
       setTimeout(() => { traceComplete = true; finishWhenReady(); }, 12000);
@@ -114,11 +114,11 @@
       </div>
       <div class="nav-divider"></div>
       <span id="glass-theme"><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
-        <span class="icon-sun"><i data-lucide="sun" style="width:18px;height:18px"></i></span>
-        <span class="icon-moon"><i data-lucide="moon" style="width:18px;height:18px"></i></span>
+        <span class="icon-sun"><svg style="width:18px;height:18px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></span>
+        <span class="icon-moon"><svg style="width:18px;height:18px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></span>
       </button></span>
       <span id="glass-menu-toggle"><button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation menu">
-        <i data-lucide="menu" style="width:18px;height:18px"></i>
+        <svg style="width:18px;height:18px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
         <span>Menu</span>
       </button></span>
     </nav>
@@ -146,7 +146,7 @@
     <div class="about-bento" id="aboutGridContainer">
       <!-- Bento Card 1: Bio Text (Left, spans 8 cols) -->
       <div class="bento-card bento-bio reveal-left">
-        <div class="bento-badge"><i data-lucide="user" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"></i> Biography</div>
+        <div class="bento-badge"><svg style="width:14px;height:14px;vertical-align:middle;margin-right:4px;" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Biography</div>
         <div class="bento-bio-content">
           <p>
             At SalesCode.ai, I worked on requirements, testing, and rollouts for FMCG clients in India, Saudi Arabia, and Nepal.
@@ -173,10 +173,10 @@
 
       <!-- Azure Certification Widget (Row 3, spans 12 cols) -->
       <div class="bento-card bento-cert reveal">
-        <div class="bento-badge"><i data-lucide="shield-check" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"></i> Cloud &amp; Infrastructure</div>
+        <div class="bento-badge"><svg style="width:14px;height:14px;vertical-align:middle;margin-right:4px;" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg> Cloud &amp; Infrastructure</div>
         <div class="bento-cert-layout">
           <div class="bento-cert-badge-wrapper">
-            <img src="https://learn.microsoft.com/en-us/media/learn/certification/badges/microsoft-certified-associate-badge.svg" alt="Microsoft Certified: Azure Administrator Associate" class="bento-cert-badge">
+            <img src="https://learn.microsoft.com/en-us/media/learn/certification/badges/microsoft-certified-associate-badge.svg" alt="Microsoft Certified: Azure Administrator Associate" loading="lazy" class="bento-cert-badge">
           </div>
           <div class="bento-cert-info">
             <h3 class="bento-cert-title">Microsoft Certified: Azure Administrator Associate (AZ-104)</h3>
@@ -199,8 +199,6 @@
       <p>I’m exploring AI-assisted development and practical automation, with a focus on turning complex workflows into clearer, more useful experiences.</p>
     </div>
     <div id="ai-tool-carousel" class="ai-tools"></div>
-    <link rel="stylesheet" href="css/ai-tools-carousel.css?v=1">
-    <script defer src="js/ai-tools-carousel.js?v=1"></script>
   </section>
 
   <!-- ===== Experience Section ===== -->
@@ -349,7 +347,7 @@
   </main>
 
   <span id="glass-scroll-top"><button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to Top">
-    <i data-lucide="arrow-up" style="width:20px;height:20px"></i>
+    <svg style="width:20px;height:20px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
   </button></span>
 
   <!-- ===== Command Palette Modal ===== -->
@@ -357,7 +355,7 @@
     <div class="cmd-palette-overlay" id="cmdOverlay"></div>
     <div class="cmd-palette-wrapper" data-lenis-prevent>
       <div class="cmd-palette-search-wrapper">
-        <div class="cmd-palette-search-icon"><i data-lucide="search" style="width:18px;height:18px"></i></div>
+        <div class="cmd-palette-search-icon"><svg style="width:18px;height:18px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></div>
         <input type="text" id="cmdSearchInput" class="cmd-palette-search" placeholder="Search sections, switch themes..." autocomplete="off">
         <span class="cmd-palette-kbd">ESC</span>
       </div>
@@ -365,28 +363,28 @@
         <div class="cmd-palette-group-title">Navigation</div>
         <div class="cmd-palette-item" data-action="nav" data-target="#hero">
           <div class="cmd-palette-item-left">
-            <div class="cmd-palette-item-icon"><i data-lucide="home" style="width:16px;height:16px"></i></div>
+            <div class="cmd-palette-item-icon"><svg style="width:16px;height:16px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house lucide-home" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div>
             <div class="cmd-palette-item-title">Go to Home</div>
           </div>
           <span class="cmd-palette-item-shortcut">⌥1</span>
         </div>
         <div class="cmd-palette-item" data-action="nav" data-target="#about">
           <div class="cmd-palette-item-left">
-            <div class="cmd-palette-item-icon"><i data-lucide="user" style="width:16px;height:16px"></i></div>
+            <div class="cmd-palette-item-icon"><svg style="width:16px;height:16px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
             <div class="cmd-palette-item-title">Go to About</div>
           </div>
           <span class="cmd-palette-item-shortcut">⌥2</span>
         </div>
         <div class="cmd-palette-item" data-action="nav" data-target="#experience">
           <div class="cmd-palette-item-left">
-            <div class="cmd-palette-item-icon"><i data-lucide="briefcase" style="width:16px;height:16px"></i></div>
+            <div class="cmd-palette-item-icon"><svg style="width:16px;height:16px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg></div>
             <div class="cmd-palette-item-title">Go to Experience</div>
           </div>
           <span class="cmd-palette-item-shortcut">⌥3</span>
         </div>
         <div class="cmd-palette-item" data-action="nav" data-target="#contact">
           <div class="cmd-palette-item-left">
-            <div class="cmd-palette-item-icon"><i data-lucide="mail" style="width:16px;height:16px"></i></div>
+            <div class="cmd-palette-item-icon"><svg style="width:16px;height:16px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg></div>
             <div class="cmd-palette-item-title">Go to Contact</div>
           </div>
           <span class="cmd-palette-item-shortcut">⌥5</span>
@@ -395,14 +393,14 @@
         <div class="cmd-palette-group-title">Actions</div>
         <div class="cmd-palette-item" data-action="theme">
           <div class="cmd-palette-item-left">
-            <div class="cmd-palette-item-icon"><i data-lucide="sun-moon" style="width:16px;height:16px"></i></div>
+            <div class="cmd-palette-item-icon"><svg style="width:16px;height:16px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun-moon" aria-hidden="true"><path d="M12 2v2"></path><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"></path><path d="M16 12a4 4 0 0 0-4-4"></path><path d="m19 5-1.256 1.256"></path><path d="M20 12h2"></path></svg></div>
             <div class="cmd-palette-item-title">Toggle Theme</div>
           </div>
           <span class="cmd-palette-item-shortcut">⌥T</span>
         </div>
         <div class="cmd-palette-item" data-action="experience">
           <div class="cmd-palette-item-left">
-            <div class="cmd-palette-item-icon"><i data-lucide="briefcase" style="width:16px;height:16px"></i></div>
+            <div class="cmd-palette-item-icon"><svg style="width:16px;height:16px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg></div>
             <div class="cmd-palette-item-title">View experience</div>
           </div>
           <span class="cmd-palette-item-shortcut">⌥R</span>
@@ -423,7 +421,7 @@
     <div class="modal-overlay" id="modalOverlay" aria-hidden="true"></div>
     <div class="modal-wrapper" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
       <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Case Study">
-        <i data-lucide="x" style="width:20px;height:20px"></i>
+        <svg style="width:20px;height:20px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
       </button>
       <div class="modal-container" data-lenis-prevent>
         <div class="modal-header">
@@ -446,15 +444,15 @@
         </div>
         <div class="modal-body">
           <div class="modal-section">
-            <h4><i data-lucide="help-circle" style="width:18px;height:18px;vertical-align:middle;margin-right:6px;display:inline-block;"></i> The Problem</h4>
+            <h4><svg style="width:18px;height:18px;vertical-align:middle;margin-right:6px;display:inline-block;" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-question-mark lucide-help-circle lucide-circle-help" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></svg> The Problem</h4>
             <p id="modalProblem" style="line-height:1.6;font-size:0.9rem;opacity:0.9"></p>
           </div>
           <div class="modal-section">
-            <h4><i data-lucide="compass" style="width:18px;height:18px;vertical-align:middle;margin-right:6px;display:inline-block;"></i> Product Strategy & Execution</h4>
+            <h4><svg style="width:18px;height:18px;vertical-align:middle;margin-right:6px;display:inline-block;" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-compass" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></svg> Product Strategy & Execution</h4>
             <p id="modalStrategy" style="line-height:1.6;font-size:0.9rem;opacity:0.9;white-space:pre-line"></p>
           </div>
           <div class="modal-section">
-            <h4><i data-lucide="trending-up" style="width:18px;height:18px;vertical-align:middle;margin-right:6px;display:inline-block;"></i> Outcomes</h4>
+            <h4><svg style="width:18px;height:18px;vertical-align:middle;margin-right:6px;display:inline-block;" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up" aria-hidden="true"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg> Outcomes</h4>
             <div class="impact-metrics-grid" id="modalImpact" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:12px">
               <!-- Dynamic impact points -->
             </div>
@@ -472,103 +470,12 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script defer src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
 
   <!-- ===== App Scripts (deferred) ===== -->
   <script defer src="js/animations.js?v=review-1"></script>
-  <script defer src="js/main.js?v=review-7"></script>
-  <script type="module" src="assets/glass/portfolio-glass.js?v=22"></script>
+  <script defer src="js/main.js?v=review-8"></script>
+  <script type="module" src="assets/glass/portfolio-glass.js?v=23"></script>
 
-  <!-- ===== YouTube Background Video ===== -->
-  <script>
-    /* YouTube IFrame API — load as non-deferred so onYouTubeIframeAPIReady
-       is available globally before the API script calls it back. */
-    (function () {
-      var VIDEO_ID = 'detaxy_bDuA';
-      var START_SEC = 58;
-      var FALLBACK_TIMEOUT = 6000; // show particles if video not ready in 6s
-
-      var canvas = document.getElementById('heroGlobe');
-      var videoBg = document.getElementById('hero-video-bg');
-      if (!videoBg) return;
-      var fallbackTimer = null;
-      var videoReady = false;
-
-      function showParticleFallback() {
-        if (videoReady) return;
-        // Show particles by removing inactive class, hide video bg
-        if (canvas) {
-          canvas.classList.remove('hero-particles--inactive');
-        }
-        if (videoBg) videoBg.style.display = 'none';
-        // Start particle animation via dedicated fallback function
-        if (window._startParticlesFallback) {
-          window._startParticlesFallback();
-        }
-      }
-
-      // Fallback: start particles if YouTube doesn't respond in time
-      fallbackTimer = setTimeout(showParticleFallback, FALLBACK_TIMEOUT);
-
-      // YouTube IFrame API callback
-      window.onYouTubeIframeAPIReady = function () {
-        try {
-          var player = new YT.Player('ytBgPlaceholder', {
-            videoId: VIDEO_ID,
-            playerVars: {
-              autoplay: 1,
-              mute: 1,
-              loop: 1,
-              controls: 0,
-              start: START_SEC,
-              playlist: VIDEO_ID,
-              iv_load_policy: 3,
-              disablekb: 1,
-              modestbranding: 1,
-              playsinline: 1,
-              rel: 0,
-              showinfo: 0,
-              fs: 0,
-              cc_load_policy: 0
-            },
-            events: {
-              onReady: function (e) {
-                clearTimeout(fallbackTimer);
-                videoReady = true;
-                try { e.target.mute(); e.target.setVolume(0); e.target.playVideo(); } catch (_) {}
-                if (videoBg) videoBg.style.opacity = '1';
-                if (canvas) canvas.classList.add('hero-particles--inactive');
-              },
-              onError: function () {
-                clearTimeout(fallbackTimer);
-                showParticleFallback();
-              },
-              onStateChange: function (e) {
-                if (e.data === YT.PlayerState.ENDED) {
-                  e.target.seekTo(START_SEC);
-                  e.target.mute();
-                  e.target.playVideo();
-                }
-                /* prevent pause UI / play button overlay */
-                if (e.data === YT.PlayerState.PAUSED) {
-                  e.target.mute();
-                  e.target.playVideo();
-                }
-              }
-            }
-          });
-        } catch (err) {
-          showParticleFallback();
-        }
-      };
-
-      // Load the YouTube IFrame API script
-      var tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-      tag.onerror = showParticleFallback;
-      document.head.appendChild(tag);
-    })();
-  </script>
   <script src="js/music-collection.js?v=7" defer></script>
   <script src="js/contact-ticket.js?v=1" defer></script>
   <script src="js/portal-scramble.js?v=2" defer></script>

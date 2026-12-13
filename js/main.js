@@ -153,6 +153,8 @@
 
   // On phones, hide the floating menu while scrolling down so it does not cover controls.
   const mobileNav = document.querySelector('.nav-wrapper');
+  const musicControls = document.querySelectorAll('.music-controls');
+  const aboutSection = document.getElementById('about');
   let previousNavScroll = window.scrollY;
   let accumulatedNavDelta = 0;
   window.addEventListener('scroll', () => {
@@ -160,13 +162,13 @@
     const current = Math.max(0, window.scrollY);
     const delta = current - previousNavScroll;
     previousNavScroll = current;
-    if (!window.matchMedia('(max-width: 820px)').matches || current < 120) {
+    if (!window.matchMedia('(max-width: 820px)').matches || current <= (aboutSection?.offsetTop ?? 0) + 120) {
       mobileNav.classList.remove('mobile-nav-hidden');
       accumulatedNavDelta = 0;
       return;
     }
     // Never let the fixed menu cover the music carousel's buttons.
-    const overlapsControls = Array.from(document.querySelectorAll('.music-controls')).some(controls => {
+    const overlapsControls = Array.from(musicControls).some(controls => {
       const box = controls.getBoundingClientRect();
       return box.bottom > 20 && box.top < 100;
     });
