@@ -26,10 +26,10 @@ jobs:
           mkdir public
           cp -R index.html CNAME robots.txt sitemap.xml css js contact data public/
           mkdir public/assets
-          find assets -mindepth 1 -maxdepth 1 ! -name glass -exec cp -R {} public/assets/ \;
+          find assets -mindepth 1 -maxdepth 1 ! -name glass ! -name Utkarsh_Rajput-cv.pdf -exec cp -R {} public/assets/ \;
           python3 scripts/stage_glass.py
           test -s public/assets/loader/loader.js
-          test -s public/assets/Utkarsh_Rajput-cv.pdf
+          test ! -e public/assets/Utkarsh_Rajput-cv.pdf
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

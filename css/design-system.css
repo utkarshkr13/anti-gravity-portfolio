@@ -235,7 +235,7 @@
 [data-theme="dark"] #themeToggle .glass-theme-icon { color:#f6f8fa; }
 [data-theme="light"] #themeToggle .glass-theme-icon { color:#17232c; }
 /* Contact ticket, adapted from DesignBookmark's Parallax Ticket. */
-.contact-ticket-block { grid-column:1 / -1; display:flex; align-items:center; gap:clamp(1rem,3vw,2rem); padding-top:1rem; border-top:1px solid var(--border-color-hover); }
+.contact-ticket-block { grid-column:1 / -1; display:flex; align-items:center; justify-content:center; padding-top:1rem; border-top:1px solid var(--border-color-hover); }
 .contact-ticket-stage { width:184px; height:248px; flex:0 0 184px; perspective:900px; }
 .contact-ticket { position:relative; display:block; width:100%; height:100%; padding:0; border:0; background:transparent; color:inherit; transform-style:preserve-3d; cursor:pointer; }
 .contact-ticket:focus-visible { outline:3px solid var(--editorial-accent); outline-offset:5px; border-radius:18px; }
@@ -253,8 +253,6 @@
 .ticket-qr-frame img { width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
 .ticket-back-title { font-size:.76rem; font-weight:700; }
 .ticket-back-hint { font-size:.64rem; color:var(--text-secondary); }
-.contact-ticket-caption { display:flex; flex-direction:column; align-items:flex-start; gap:.45rem; font-size:.8rem; line-height:1.5; color:var(--text-secondary); }
-@media(max-width:480px) { .contact-ticket-block { flex-direction:column; align-items:center; text-align:center; } .contact-ticket-caption { align-items:center; } }
 /* Kokonut UI slide-to-confirm, adapted to the portfolio palette. */
 #glass-contact-submit .contact-slide { width:100%; max-width:360px; }
 #glass-contact-submit .contact-slide > div { background:var(--bg-card); border-color:var(--border-color-hover); }
