@@ -62,6 +62,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap">
   <noscript><style>.btn-case-study{display:none!important}#portfolio-content[hidden]{display:block!important}</style></noscript>
 <link rel="stylesheet" href="assets/loader/loader.css?v=1">
+  <link rel="stylesheet" href="css/details.css">
+  <script defer src="js/details.js"></script>
 </head>
 <body>
   <script>document.documentElement.classList.add("entry-locked", "intro-waiting");</script>
@@ -336,6 +338,20 @@
     </div>
   </section>
 
+  <div class="extras" hidden>
+    <button id="race-open" type="button"><span aria-hidden="true">▦</span> Lights out</button>
+    <button id="inspect-open" type="button" aria-pressed="false">&lt;/&gt; Inspect</button>
+  </div>
+  <dialog id="race" aria-labelledby="race-title">
+    <button type="button" id="race-close" aria-label="Close game">×</button>
+    <small>FORMULA 1 · REACTION TEST</small>
+    <h2 id="race-title">Lights out</h2>
+    <div class="signals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p role="status">Tap as soon as all five red lights go out.</p>
+    <button id="launch" type="button" autofocus>Start</button>
+    <output></output>
+  </dialog>
+  <div id="probe" hidden><span></span><button type="button">Exit inspect</button></div>
   <!-- ===== Footer ===== -->
   <footer class="footer">
     <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; gap: var(--space-md);">
