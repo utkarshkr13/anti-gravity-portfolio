@@ -273,9 +273,9 @@
 @media (prefers-reduced-motion:reduce) { #portalScramble::after { display:none; } }
 
 /* Keep the arrow inside one uninterrupted entrance button while retaining its sweep. */
-.portal-entry > button > canvas, .portal-entry > button [data-glass-fallback] { display: none !important; }
-.portal-entry > button { position: relative; background: rgba(22, 34, 47, .84) !important; }
-[data-theme="light"] .portal-entry > button { background: rgba(255, 255, 255, .78) !important; }
+.portal-entry [data-beam] > button > canvas, .portal-entry [data-beam] > button [data-glass-fallback] { display: none !important; }
+.portal-entry [data-beam] > button { position: relative; background: rgba(22, 34, 47, .84) !important; }
+[data-theme="light"] .portal-entry [data-beam] > button { background: rgba(255, 255, 255, .78) !important; }
 
 .initial-loading[hidden] { display:none; }
 .initial-loading { position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem; background:#101925; color:#cbdde6; font-size:.8rem; letter-spacing:.06em; }
@@ -336,8 +336,32 @@
 .glass-theme-icon svg { display:block; width:19px; height:19px; }
 
 /* A quiet theme icon within the navigation, without a second glass bubble. */
-#glass-theme #themeToggle[data-glass-host] { width:40px; height:40px; min-width:40px; padding:0; border:0 !important; box-shadow:none !important; background:transparent !important; border-radius:12px; }
+#glass-theme #themeToggle[data-glass-host] { width:40px; height:40px; min-width:40px; padding:0; border:0 !important; box-shadow:none !important; background:transparent !important; border-radius:50%; }
 #glass-theme #themeToggle[data-glass-host] > canvas, #glass-theme #themeToggle[data-glass-host] [data-glass-fallback] { display:none !important; }
-#glass-theme #themeToggle[data-glass-host]:hover { background:rgba(110,137,151,.14) !important; }
+#glass-theme #themeToggle[data-glass-host]:hover { background:transparent !important; transform:none; color:var(--text-primary); }
 #glass-theme #themeToggle[data-glass-host]:focus-visible { outline:2px solid var(--text-primary); outline-offset:2px; }
 #glass-theme .glass-theme-icon svg { width:21px; height:21px; }
+
+.portal-entry [data-beam]:has(:focus-visible) { outline: 3px solid var(--text-primary); outline-offset: 4px; }
+
+/* Keep the label and icon together as the entrance action changes state. */
+#glass-hero-actions [data-beam] > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(256px, 82vw);
+  min-height: 56px;
+  padding-inline: 12px !important;
+  gap: 12px;
+}
+#glass-hero-actions button > .overflow-hidden {
+  width: auto !important;
+  flex: none;
+}
+#glass-hero-actions button > .overflow-hidden + span { display: none; }
+#glass-hero-actions button > [data-glass-drop] {
+  position: static;
+  width: 20px;
+  height: 20px;
+  translate: none !important;
+}
