@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { BorderBeam } from 'border-beam';
 import Heatwave from '../components/heatwave/Heatwave';
 import SlideToConfirm from '../components/kokonutui/slide-to-confirm';
 import { DownloadButton } from '../components/motion/download-button';
@@ -20,11 +21,20 @@ function enterPortfolio() {
   heading?.focus({ preventScroll: true });
 }
 function PortalEntry() {
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(preference.matches);
+    preference.addEventListener('change', update);
+    return () => preference.removeEventListener('change', update);
+  }, []);
   return (
     <div className="portal-entry">
+      <BorderBeam size="sm" colorVariant="ocean" strength={0.7} active={!reducedMotion} theme="dark">
       <GlassActionButton size="lg" pendingLabel="Opening" successLabel="Welcome" onAction={() => {}} sweep={{ from: 'center', colors: ['#102536', '#28566f', '#8ac9e1', '#e8f8ff'], change: enterPortfolio }}>
         Explore the portfolio
       </GlassActionButton>
+      </BorderBeam>
     </div>
   );
 }
