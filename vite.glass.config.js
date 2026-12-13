@@ -2,21 +2,14 @@ import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  plugins: [tailwindcss(), {
-    name: 'portfolio-entry',
-    generateBundle(_, bundle) {
-      const entry = Object.values(bundle).find(file => file.type === 'chunk' && file.isEntry);
-      this.emitFile({ type: 'asset', fileName: 'portfolio-glass.js', source: `import './${entry.fileName}';\n` });
-    },
-  }],
+  plugins: [tailwindcss()],
   define: { 'process.env.NODE_ENV': JSON.stringify('production') },
   esbuild: { jsx: 'automatic' },
   build: {
     outDir: 'assets/glass',
     emptyOutDir: false,
-    modulePreload: false,
+    lib: { entry: 'src/glass-portfolio.jsx', formats: ['es'], fileName: () => 'portfolio-glass.js' },
     cssCodeSplit: false,
-    rollupOptions: { input: 'src/glass-portfolio.jsx', output: {
-      entryFileNames: '[name]-[hash].mjs', chunkFileNames: '[name]-[hash].mjs', assetFileNames: 'portfolio-glass.[ext]' } },
+    rollupOptions: { output: { assetFileNames: 'portfolio-glass.[ext]' } },
   },
 });
